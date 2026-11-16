@@ -14,7 +14,7 @@ Then open <http://localhost:8000>.
 
 ## Bumping the Release Version
 
-Download links are **not** fetched from GitHub at runtime. They are built from one constant at the top of [src/js/site.js](src/js/site.js):
+Download links are not fetched from GitHub at runtime.  They are built from one constant at the top of [src/js/site.js](src/js/site.js):
 
 ```js
 const RELEASE = {
