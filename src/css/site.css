@@ -66,7 +66,8 @@ html {
 }
 
 section[id],
-header[id] {
+header[id],
+.pledge-item[id] {
 	scroll-margin-top: 4.5rem;
 }
 
@@ -190,6 +191,56 @@ pre.cmd {
 	height: auto;
 	max-height: 85vh;
 	object-fit: contain;
+}
+
+/* ---- Pledge ----------------------------------------------------------- */
+/* Numbers come from a CSS counter so the list can be reordered without renumbering. */
+.pledge-list {
+	counter-reset: pledge;
+}
+
+.pledge-item {
+	counter-increment: pledge;
+	display: flex;
+	gap: 1rem;
+	padding: 1.5rem 0;
+}
+
+.pledge-item:first-child {
+	padding-top: 0;
+}
+
+.pledge-item + .pledge-item {
+	border-top: 1px solid var(--bs-border-color);
+}
+
+.pledge-item::before {
+	content: counter(pledge);
+	flex: 0 0 2.75rem;
+	width: 2.75rem;
+	height: 2.75rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 0.6rem;
+	background: rgba(var(--bs-primary-rgb), 0.15);
+	color: var(--bs-primary);
+	font-size: 1.15rem;
+	font-weight: 700;
+}
+
+.pledge-body {
+	min-width: 0;
+}
+
+.pledge-body p:last-child {
+	margin-bottom: 0;
+}
+
+.pledge-signature img {
+	display: block;
+	width: 8rem;
+	height: auto;
 }
 
 /* ---- Footer ----------------------------------------------------------- */
