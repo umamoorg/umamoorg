@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="ja" data-bs-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Umamo - オープンソースの2D人形モデリングエディター</title>
+<meta name="description" content="Umamo は、ペンとタッチに対応した2D人形アニメーション用の無料・オープンソース・クロスプラットフォームのモデリングエディターです。Live2D Cubism の CMO3 および MOC3 ファイルを読み書きできます。" />
+<link rel="canonical" href="https://www.umamo.org/ja/" />
+<link rel="alternate" hreflang="en" href="https://www.umamo.org/" />
+<link rel="alternate" hreflang="x-default" href="https://www.umamo.org/" />
+<link rel="alternate" hreflang="ja" href="https://www.umamo.org/ja/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Umamo" />
+<meta property="og:title" content="Umamo - オープンソースの2D人形モデリングエディター" />
+<meta property="og:description" content="ペンとタッチに対応した、2D人形アニメーション用の無料のクロスプラットフォームモデリングエディターです。Live2D Cubism の CMO3・MOC3 ファイルと相互運用できます。" />
+<meta property="og:url" content="https://www.umamo.org/ja/" />
+<meta property="og:image" content="https://www.umamo.org/assets/umamo-screenshot.webp" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="icon" href="/assets/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="/assets/umamo-icon.png" />
+<link rel="apple-touch-icon" href="/assets/umamo-icon.png" />
+<meta name="theme-color" content="#141416" />
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+<link rel="stylesheet" href="/css/site.d7c32d8b2eb36ebb01ccb9799b52e0316fd7ec7f810f30aa7fb65b4cc237cb93.css" />
+
+	</head>
+	<body>
+		<svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
+	<symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+		<path d="M7 10l5 5 5-5" />
+		<path d="M12 15V3" />
+	</symbol>
+	<symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+		<path d="M15 3h6v6" />
+		<path d="M10 14L21 3" />
+	</symbol>
+	<symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<rect x="2" y="3" width="20" height="14" rx="2" />
+		<path d="M8 21h8" />
+		<path d="M12 17v4" />
+	</symbol>
+	<symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M12 19l7-7 3 3-7 7-3-3z" />
+		<path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+		<path d="M2 2l7.586 7.586" />
+		<circle cx="11" cy="11" r="2" />
+	</symbol>
+	<symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M17 1l4 4-4 4" />
+		<path d="M3 11V9a4 4 0 0 1 4-4h14" />
+		<path d="M7 23l-4-4 4-4" />
+		<path d="M21 13v2a4 4 0 0 1-4 4H3" />
+	</symbol>
+	<symbol id="i-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+		<path d="M3.27 6.96L12 12.01l8.73-5.05" />
+		<path d="M12 22.08V12" />
+	</symbol>
+	<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M12 2L2 7l10 5 10-5-10-5z" />
+		<path d="M2 17l10 5 10-5" />
+		<path d="M2 12l10 5 10-5" />
+	</symbol>
+	<symbol id="i-layout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<rect x="3" y="3" width="18" height="18" rx="2" />
+		<path d="M3 9h18" />
+		<path d="M9 21V9" />
+	</symbol>
+	<symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></symbol>
+	<symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<circle cx="12" cy="12" r="10" />
+		<path d="M2 12h20" />
+		<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+	</symbol>
+	<symbol id="i-patreon" viewBox="0 0 512 512" fill="currentColor">
+		<path d="M490 153.8c-.1-65.4-51-119-110.7-138.3-74.2-24-172-20.5-242.9 12.9-85.8 40.5-112.8 129.3-113.8 217.8-.8 72.8 6.4 264.4 114.6 265.8 80.3 1 92.3-102.5 129.5-152.3 26.4-35.5 60.5-45.5 102.4-55.9 72-17.8 121.1-74.7 121-150l-.1 0z"/>
+	</symbol>
+	<symbol id="i-kofi" viewBox="0 0 512 512" fill="currentColor">
+		<path d="M249.8 75c89.8 0 113 1.1 146.3 4.4 78.1 7.8 123.6 56 123.6 125.2l0 8.9c0 64.3-47.1 116.9-110.8 122.4-5 16.6-12.8 33.2-23.3 49.9-24.4 37.7-73.1 85.3-162.9 85.3l-17.7 0c-73.1 0-129.7-31.6-163.5-89.2-29.9-50.4-33.8-106.4-33.8-181.2 0-73.7 44.4-113.6 96.4-120.2 39.3-5 88.1-5.5 145.7-5.5zm0 41.6c-60.4 0-103.6 .5-136.3 5.5-46 6.7-64.3 32.7-64.3 79.2l.2 25.7c1.2 57.3 7.1 97.1 27.5 134.5 26.6 49.3 74.8 68.2 129.7 68.2l17.2 0c72 0 107-34.9 126.3-65.4 9.4-15.5 17.7-32.7 22.2-54.3l3.3-13.8 19.9 0c44.3 0 82.6-36 82.6-82l0-8.3c0-51.5-32.2-78.7-88.1-85.3-31.6-2.8-50.4-3.9-140.2-3.9zM267 169.2c38.2 0 64.8 31.6 64.8 67 0 32.7-18.3 61-42.1 83.1-15 15-39.3 30.5-55.9 40.5-4.4 2.8-10 4.4-16.7 4.4-5.5 0-10.5-1.7-15.5-4.4-16.6-10-41-25.5-56.5-40.5-21.8-20.8-39.2-46.9-41.3-77l-.2-6.1c0-35.5 25.5-67 64.3-67 22.7 0 38.8 11.6 49.3 27.7 11.6-16.1 27.2-27.7 49.9-27.7zm122.5-3.9c28.3 0 43.8 16.6 43.8 43.2s-15.5 42.7-43.8 42.7c-8.9 0-13.8-5-13.8-11.7l0-62.6c0-6.7 5-11.6 13.8-11.6z"/>
+	</symbol>
+	<symbol id="i-discord" viewBox="0 0 126.644 96" fill="currentColor">
+		<path d="M81.15,0c-1.2376,2.1973-2.3489,4.4704-3.3591,6.794-9.5975-1.4396-19.3718-1.4396-28.9945,0-.985-2.3236-2.1216-4.5967-3.3591-6.794-9.0166,1.5407-17.8059,4.2431-26.1405,8.0568C2.779,32.5304-1.6914,56.3725.5312,79.8863c9.6732,7.1476,20.5083,12.603,32.0505,16.0884,2.6014-3.4854,4.8998-7.1981,6.8698-11.0623-3.738-1.3891-7.3497-3.1318-10.8098-5.1523.9092-.6567,1.7932-1.3386,2.6519-1.9953,20.281,9.547,43.7696,9.547,64.0758,0,.8587.7072,1.7427,1.3891,2.6519,1.9953-3.4601,2.0457-7.0718,3.7632-10.835,5.1776,1.97,3.8642,4.2683,7.5769,6.8698,11.0623,11.5419-3.4854,22.3769-8.9156,32.0509-16.0631,2.626-27.2771-4.496-50.9172-18.817-71.8548C98.9811,4.2684,90.1918,1.5659,81.1752.0505l-.0252-.0505ZM42.2802,65.4144c-6.2383,0-11.4159-5.6575-11.4159-12.6535s4.9755-12.6788,11.3907-12.6788,11.5169,5.708,11.4159,12.6788c-.101,6.9708-5.026,12.6535-11.3907,12.6535ZM84.3576,65.4144c-6.2637,0-11.3907-5.6575-11.3907-12.6535s4.9755-12.6788,11.3907-12.6788,11.4917,5.708,11.3906,12.6788c-.101,6.9708-5.026,12.6535-11.3906,12.6535Z"/>
+	</symbol>
+</svg>
+
+
+		<a class="visually-hidden-focusable" href="#main">本文へ移動</a>
+
+		<nav class="navbar navbar-expand-xl sticky-top border-bottom bg-body">
+	<div class="container">
+		<a class="navbar-brand d-flex align-items-center gap-2" href="#top">
+			<img src="/assets/umamo-icon.png" class="pixel-icon" width="28" height="28" alt="" />
+			<span class="fw-semibold">Umamo</span>
+		</a>
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav" aria-controls="site-nav" aria-expanded="false" aria-label="ナビゲーションの表示を切り替え">
+			<span class="navbar-toggler-icon"></span>
+		</button>
+		<div class="collapse navbar-collapse" id="site-nav">
+			<ul class="navbar-nav me-auto mb-2 mb-xl-0 text-nowrap">
+				<li class="nav-item"><a class="nav-link" href="#download">ダウンロード</a></li>
+				<li class="nav-item"><a class="nav-link" href="#features">機能</a></li>
+				<li class="nav-item"><a class="nav-link" href="#screenshots">スクリーンショット</a></li>
+				<li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+				<li class="nav-item"><a class="nav-link" href="#support">支援</a></li>
+				<li class="nav-item"><a class="nav-link" href="/pledge.html">誓約</a></li>
+				<li class="nav-item d-flex align-items-center ms-xl-2">
+					<a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1" href="https://discord.gg/TRAhW5Uc2t" rel="noopener">
+						<svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg>
+						Discord
+					</a>
+				</li>
+			</ul>
+			<div class="d-flex flex-wrap gap-2">
+				<div class="dropdown">
+					<button class="btn btn-outline-secondary btn-sm dropdown-toggle d-inline-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="言語">
+						<svg class="icon" aria-hidden="true"><use href="#i-globe" /></svg>
+						日本語
+					</button>
+					<ul class="dropdown-menu dropdown-menu-xl-end">
+						<li><a class="dropdown-item" href="/" lang="en" hreflang="en">English</a></li>
+						<li><a class="dropdown-item active" href="/ja/" lang="ja" hreflang="ja" aria-current="true">日本語</a></li>
+					</ul>
+				</div>
+				<a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1" href="https://patreon.com/Azxiana" rel="noopener">
+					<svg class="icon" aria-hidden="true"><use href="#i-patreon" /></svg>
+					Patreon
+				</a>
+				<a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1" href="https://ko-fi.com/azxiana" rel="noopener">
+					<svg class="icon" aria-hidden="true"><use href="#i-kofi" /></svg>
+					Ko-fi
+				</a>
+				<a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1" href="https://github.com/umamoorg/umamo" rel="noopener">
+					GitHub
+					<svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+				</a>
+			</div>
+		</div>
+	</div>
+</nav>
+
+
+		<main id="main">
+			
+
+<header class="hero" id="top">
+	<div class="container text-center">
+		<img src="/assets/umamo-icon.png" class="pixel-icon mb-3" width="96" height="96" alt="Umamo のマスコット" />
+		<h1 class="display-4">オープンソースの2D人形モデリング</h1>
+		<p class="lead mx-auto">
+			Umamo は、ペンとタッチに対応した2D人形アニメーション用の無料のクロスプラットフォームモデリングエディターです。Live2D Cubism の <code>.cmo3</code> および <code>.moc3</code> ファイルを読み書きできます。現在は、ユーザーからのフィードバックを集めるための早期開発プレビューです。ぜひ <a href="https://discord.gg/TRAhW5Uc2t">Discord に参加</a>してください！
+		</p>
+		<div class="d-flex flex-wrap justify-content-center gap-2">
+			<span class="badge rounded-pill text-bg-secondary">早期開発中</span>
+			<span class="badge rounded-pill text-bg-primary">v0.6.0</span>
+			<span class="badge rounded-pill text-bg-secondary">GPL-3.0</span>
+		</div>
+		<div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+<a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2" href="https://github.com/umamoorg/umamo/releases/latest" data-download="default">
+	<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+	<span>Umamo をダウンロード</span>
+</a>
+<a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2 d-none" href="https://github.com/umamoorg/umamo/releases/tag/v0.6.0" data-download="other">
+	<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+	<span>すべてのダウンロードを見る</span>
+</a>
+<a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2 d-none" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-windows-x64-0.6.0.msi" data-download="windows-x64">
+	<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+	<span>Windows (x64) 版をダウンロード</span>
+</a>
+<a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2 d-none" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-macos-arm64-0.6.0.dmg" data-download="macos-arm64">
+	<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+	<span>MacOS (Apple Silicon) 版をダウンロード</span>
+</a>
+<a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2 d-none" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-linux-x64-0.6.0.deb" data-download="linux-x64">
+	<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+	<span>Linux (x64) 版をダウンロード (.deb)</span>
+</a>
+<a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2 d-none" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-linux-x64-0.6.0.rpm" data-download="linux-x64">
+	<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+	<span>Linux (x64) 版をダウンロード (.rpm)</span>
+</a>
+<a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2 d-none" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-linux-arm64-0.6.0.deb" data-download="linux-arm64">
+	<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+	<span>Linux (arm64) 版をダウンロード (.deb)</span>
+</a>
+<a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2 d-none" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-linux-arm64-0.6.0.rpm" data-download="linux-arm64">
+	<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+	<span>Linux (arm64) 版をダウンロード (.rpm)</span>
+</a>
+
+			<a class="btn btn-outline-secondary btn-lg" href="https://github.com/umamoorg/umamo" rel="noopener">GitHub で見る</a>
+		</div>
+		<p class="small text-secondary mt-3 mb-1" data-download="default">Windows、MacOS、Linux 対応 · 無料でオープンソース</p>
+<p class="small text-secondary mt-3 mb-1 d-none" data-download="other">Umamo は Windows、MacOS、Linux で動作します。Android タブレットへの対応は開発中です。</p>
+<p class="small text-secondary mt-3 mb-1 d-none" data-download="windows-x64"><code>umamo-windows-x64-0.6.0.msi</code> · Java 不要 · <a href="#all-downloads">その他のプラットフォーム</a></p>
+<p class="small text-secondary mt-3 mb-1 d-none" data-download="macos-arm64"><code>umamo-macos-arm64-0.6.0.dmg</code> · 署名・公証済み · Java 不要 · <a href="#all-downloads">その他のプラットフォーム</a></p>
+<p class="small text-secondary mt-3 mb-1 d-none" data-download="linux-x64"><code>umamo-linux-x64-0.6.0.deb</code> · <code>umamo-linux-x64-0.6.0.rpm</code> · Java 不要 · <a href="#all-downloads">その他のプラットフォーム</a></p>
+<p class="small text-secondary mt-3 mb-1 d-none" data-download="linux-arm64"><code>umamo-linux-arm64-0.6.0.deb</code> · <code>umamo-linux-arm64-0.6.0.rpm</code> · Java 不要 · <a href="#all-downloads">その他のプラットフォーム</a></p>
+<p class="small mb-0 d-none" data-download="macos-arm64">Intel Mac をお使いの場合は、<a href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-macos-x64-0.6.0.jar">x64 版をダウンロード</a>してください。</p>
+
+	</div>
+	<div class="container mt-5">
+		<div class="screenshot-frame">
+			<img src="/assets/umamo-screenshot.webp" width="1890" height="1273" fetchpriority="high" alt="Umamo のモデリングワークスペース。左にパラメータパネル、中央のビューポートに馬の耳がついた笑顔の2D人形、右にアウトライナーとメッシュのプロパティ、下にキーフォームシートがあります。" />
+		</div>
+	</div>
+</header>
+
+
+<section id="download" class="py-5 mt-4 border-top">
+	<div class="container">
+		<div class="row gy-5 gx-4 align-items-start">
+			<div class="col-lg-5">
+				<h2 class="h1">ダウンロード</h2>
+				<p>
+					現在のビルドは <strong>Umamo 0.6.0</strong> です（2026年12月3日公開）。
+				</p>
+				<div class="d-flex flex-wrap gap-2">
+<a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2" href="https://github.com/umamoorg/umamo/releases/latest" data-download="default">
+	<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+	<span>Umamo をダウンロード</span>
+</a>
+<a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2 d-none" href="https://github.com/umamoorg/umamo/releases/tag/v0.6.0" data-download="other">
+	<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+	<span>すべてのダウンロードを見る</span>
+</a>
+<a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2 d-none" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-windows-x64-0.6.0.msi" data-download="windows-x64">
+	<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+	<span>Windows (x64) 版をダウンロード</span>
+</a>
+<a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2 d-none" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-macos-arm64-0.6.0.dmg" data-download="macos-arm64">
+	<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+	<span>MacOS (Apple Silicon) 版をダウンロード</span>
+</a>
+<a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2 d-none" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-linux-x64-0.6.0.deb" data-download="linux-x64">
+	<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+	<span>Linux (x64) 版をダウンロード (.deb)</span>
+</a>
+<a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2 d-none" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-linux-x64-0.6.0.rpm" data-download="linux-x64">
+	<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+	<span>Linux (x64) 版をダウンロード (.rpm)</span>
+</a>
+<a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2 d-none" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-linux-arm64-0.6.0.deb" data-download="linux-arm64">
+	<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+	<span>Linux (arm64) 版をダウンロード (.deb)</span>
+</a>
+<a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2 d-none" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-linux-arm64-0.6.0.rpm" data-download="linux-arm64">
+	<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+	<span>Linux (arm64) 版をダウンロード (.rpm)</span>
+</a>
+
+				</div>
+				<p class="small text-secondary mt-2 mb-1" data-download="default">表からプラットフォームを選んでください。</p>
+<p class="small text-secondary mt-2 mb-1 d-none" data-download="other">Umamo は Windows、MacOS、Linux で動作します。Android タブレットへの対応は開発中です。</p>
+<p class="small text-secondary mt-2 mb-1 d-none" data-download="windows-x64"><code>umamo-windows-x64-0.6.0.msi</code> · Java 不要 · <a href="#all-downloads">その他のプラットフォーム</a></p>
+<p class="small text-secondary mt-2 mb-1 d-none" data-download="macos-arm64"><code>umamo-macos-arm64-0.6.0.dmg</code> · 署名・公証済み · Java 不要 · <a href="#all-downloads">その他のプラットフォーム</a></p>
+<p class="small text-secondary mt-2 mb-1 d-none" data-download="linux-x64"><code>umamo-linux-x64-0.6.0.deb</code> · <code>umamo-linux-x64-0.6.0.rpm</code> · Java 不要 · <a href="#all-downloads">その他のプラットフォーム</a></p>
+<p class="small text-secondary mt-2 mb-1 d-none" data-download="linux-arm64"><code>umamo-linux-arm64-0.6.0.deb</code> · <code>umamo-linux-arm64-0.6.0.rpm</code> · Java 不要 · <a href="#all-downloads">その他のプラットフォーム</a></p>
+<p class="small d-none" data-download="macos-arm64">Intel Mac をお使いの場合は、<a href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-macos-x64-0.6.0.jar">x64 版をダウンロード</a>してください。</p>
+
+				<div class="alert alert-primary small mt-3 mb-0" role="note">
+					<strong>ビルドの署名:</strong> Windows 版のビルドにはまだ署名されていないため、インストール時や実行時に Windows の SmartScreen が警告を表示します。対処方法は、下の Windows の説明をご覧ください。
+				</div>
+			</div>
+
+			<div class="col-lg-7">
+				<h3 class="h5" id="all-downloads">すべてのプラットフォーム</h3>
+				<div class="table-responsive">
+					<table class="table align-middle download-table mb-2">
+						<thead>
+							<tr>
+								<th scope="col">プラットフォーム</th>
+								<th scope="col">
+									インストーラー
+									<small class="d-none d-sm-block">推奨</small>
+								</th>
+								<th scope="col">
+									ポータブル版
+									<small class="d-none d-sm-block">展開してすぐ実行</small>
+								</th>
+								<th scope="col">
+									Java 21+
+									<small class="d-none d-sm-block">.jar</small>
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row" class="fw-normal">Windows (x64)</th>
+								<td>
+									<div class="d-flex flex-wrap gap-1">
+										<a class="btn btn-sm btn-primary" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-windows-x64-0.6.0.msi" title="umamo-windows-x64-0.6.0.msi">.msi</a>
+									</div>
+								</td>
+								<td>
+									<a class="btn btn-sm btn-outline-primary" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-windows-x64-0.6.0.zip" title="umamo-windows-x64-0.6.0.zip">.zip</a>
+								</td>
+								<td><a class="btn btn-sm btn-outline-primary" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-windows-x64-0.6.0.jar" title="umamo-windows-x64-0.6.0.jar">.jar</a></td>
+							</tr>
+							<tr>
+								<th scope="row" class="fw-normal">MacOS (Apple Silicon)</th>
+								<td>
+									<div class="d-flex flex-wrap gap-1">
+										<a class="btn btn-sm btn-primary" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-macos-arm64-0.6.0.dmg" title="umamo-macos-arm64-0.6.0.dmg">.dmg</a>
+									</div>
+								</td>
+								<td>
+									<a class="btn btn-sm btn-outline-primary" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-macos-arm64-0.6.0.zip" title="umamo-macos-arm64-0.6.0.zip">.zip</a>
+								</td>
+								<td><a class="btn btn-sm btn-outline-primary" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-macos-arm64-0.6.0.jar" title="umamo-macos-arm64-0.6.0.jar">.jar</a></td>
+							</tr>
+							<tr>
+								<th scope="row" class="fw-normal">MacOS (Intel)</th>
+								<td>
+									<span class="text-secondary" title="このプラットフォーム用のインストーラーはまだ公開されていません。.jar をお使いください。">—</span>
+								</td>
+								<td>
+									<span class="text-secondary" title="このプラットフォーム用のポータブル版はまだ公開されていません。.jar をお使いください。">—</span>
+								</td>
+								<td><a class="btn btn-sm btn-outline-primary" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-macos-x64-0.6.0.jar" title="umamo-macos-x64-0.6.0.jar">.jar</a></td>
+							</tr>
+							<tr>
+								<th scope="row" class="fw-normal">Linux (x64)</th>
+								<td>
+									<div class="d-flex flex-wrap gap-1">
+										<a class="btn btn-sm btn-primary" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-linux-x64-0.6.0.deb" title="umamo-linux-x64-0.6.0.deb">.deb</a>
+										<a class="btn btn-sm btn-primary" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-linux-x64-0.6.0.rpm" title="umamo-linux-x64-0.6.0.rpm">.rpm</a>
+									</div>
+								</td>
+								<td>
+									<a class="btn btn-sm btn-outline-primary" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-linux-x64-0.6.0.tar.gz" title="umamo-linux-x64-0.6.0.tar.gz">.tar.gz</a>
+								</td>
+								<td><a class="btn btn-sm btn-outline-primary" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-linux-x64-0.6.0.jar" title="umamo-linux-x64-0.6.0.jar">.jar</a></td>
+							</tr>
+							<tr>
+								<th scope="row" class="fw-normal">Linux (arm64)</th>
+								<td>
+									<div class="d-flex flex-wrap gap-1">
+										<a class="btn btn-sm btn-primary" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-linux-arm64-0.6.0.deb" title="umamo-linux-arm64-0.6.0.deb">.deb</a>
+										<a class="btn btn-sm btn-primary" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-linux-arm64-0.6.0.rpm" title="umamo-linux-arm64-0.6.0.rpm">.rpm</a>
+									</div>
+								</td>
+								<td>
+									<a class="btn btn-sm btn-outline-primary" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-linux-arm64-0.6.0.tar.gz" title="umamo-linux-arm64-0.6.0.tar.gz">.tar.gz</a>
+								</td>
+								<td><a class="btn btn-sm btn-outline-primary" href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/umamo-linux-arm64-0.6.0.jar" title="umamo-linux-arm64-0.6.0.jar">.jar</a></td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+				<p class="small text-secondary">
+					ダウンロードしたファイルは <a href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/SHA256SUMS.txt">SHA256SUMS.txt</a>（<a href="https://github.com/umamoorg/umamo/releases/download/v0.6.0/SHA256SUMS.txt.asc">署名</a>、<a href="/keys/umamo-signing-key.asc">リリース鍵</a>）で検証できます · <a href="https://github.com/umamoorg/umamo/releases/tag/v0.6.0">リリースノート</a> · <a href="https://github.com/umamoorg/umamo/releases">すべてのリリース</a> · <a href="https://github.com/umamoorg/umamo">ソースコード</a>
+				</p>
+				<p class="small text-secondary mb-0">
+					インストーラーとポータブル版には Java ランタイムが含まれています。<code>.jar</code> 版には <a href="https://adoptium.net/">Java 21 以降</a>が必要で、Java が動く環境ならどこでも動作します。Intel Mac では、当面は <code>.jar</code> をお使いください。
+				</p>
+			</div>
+		</div>
+
+		<h3 class="h5 mt-5 mb-3">インストール</h3>
+		<ul class="nav nav-tabs" id="install-tabs" role="tablist">
+			<li class="nav-item" role="presentation">
+				<button class="nav-link active" id="tab-windows" data-bs-toggle="tab" data-bs-target="#pane-windows" type="button" role="tab" aria-controls="pane-windows" aria-selected="true">Windows</button>
+			</li>
+			<li class="nav-item" role="presentation">
+				<button class="nav-link" id="tab-macos" data-bs-toggle="tab" data-bs-target="#pane-macos" type="button" role="tab" aria-controls="pane-macos" aria-selected="false">MacOS</button>
+			</li>
+			<li class="nav-item" role="presentation">
+				<button class="nav-link" id="tab-linux" data-bs-toggle="tab" data-bs-target="#pane-linux" type="button" role="tab" aria-controls="pane-linux" aria-selected="false">Linux</button>
+			</li>
+		</ul>
+		<div class="tab-content border border-top-0 rounded-bottom p-3 p-md-4 bg-body-tertiary">
+			<div class="tab-pane fade show active" id="pane-windows" role="tabpanel" aria-labelledby="tab-windows" tabindex="0">
+				<ol class="mb-0">
+					<li><code>.msi</code> インストーラーをダウンロードして実行します。現在のユーザーにのみインストールされ、完了すると確認画面を出さずに終了します。</li>
+					<li>
+						SmartScreen が「Windows によって PC が保護されました」と表示したら、<strong>詳細情報</strong>、<strong>実行</strong> の順に選びます。
+					</li>
+				</ol>
+				<p class="small text-secondary mt-3 mb-0">インストールしたくない場合は、代わりに <code>.zip</code> をダウンロードして好きな場所に展開し、展開したフォルダー内の <code>Umamo.exe</code> を実行してください。この場合も SmartScreen は同じ警告を表示します。</p>
+			</div>
+			<div class="tab-pane fade" id="pane-macos" role="tabpanel" aria-labelledby="tab-macos" tabindex="0">
+				<h4 class="h6">Apple Silicon</h4>
+				<ol>
+					<li><code>.dmg</code> をダウンロードして開き、Umamo を「アプリケーション」にドラッグします。</li>
+					<li>「アプリケーション」から Umamo を起動します。</li>
+				</ol>
+				<h4 class="h6 mt-4">Intel</h4>
+				<ol class="mb-0">
+					<li>
+						<a href="https://adoptium.net/">Java 21 以降</a>がインストールされていない場合はインストールします。
+					</li>
+					<li>
+						Intel 用の <code>.jar</code> をダウンロードしてダブルクリックするか、ターミナルから次のように実行します。
+						<pre class="cmd"><code>java -XX:MaxRAMPercentage=50 -jar umamo-macos-x64-0.6.0.jar</code></pre>
+					</li>
+				</ol>
+			</div>
+			<div class="tab-pane fade" id="pane-linux" role="tabpanel" aria-labelledby="tab-linux" tabindex="0">
+				<h4 class="h6">Debian 12+, Ubuntu 22.04+, Linux Mint 21+</h4>
+				<p class="mb-0">お使いのアーキテクチャ用の <code>.deb</code> をダウンロードしてインストールします。</p>
+				<pre class="cmd"><code>sudo apt install ./umamo-linux-x64-0.6.0.deb</code></pre>
+
+				<h4 class="h6 mt-4">Fedora やその他の RPM 系ディストリビューション</h4>
+				<p class="mb-0"><code>.rpm</code> は署名されています。最初に一度だけ Umamo のリリース鍵をインポートし、署名の検証を有効にしてインストールします。</p>
+				<pre class="cmd"><code>sudo rpm --import https://umamo.org/keys/umamo-signing-key.asc
+sudo dnf install --setopt=localpkg_gpgcheck=1 ./umamo-linux-x64-0.6.0.rpm</code></pre>
+				<p class="small text-secondary mt-2">リリース鍵のフィンガープリント: <code>6775 4C0D C587 4327 0D57 4066 F549 9AE5 C80A 0F1C</code></p>
+
+				<h4 class="h6 mt-4">その他のディストリビューション</h4>
+				<p class="mb-0"><code>.tar.gz</code> を展開してランチャーを実行します。</p>
+				<pre class="cmd"><code>tar xzf umamo-linux-x64-0.6.0.tar.gz
+umamo/bin/umamo</code></pre>
+				<p class="mt-2">これで完了です。Linux は、自分のコンピューターで動かしたいアプリケーションの実行を制限しません。</p>
+			</div>
+		</div>
+
+		<h3 class="h5 mt-5 mb-3">システム要件</h3>
+		<div class="table-responsive">
+			<table class="table table-sm align-middle mb-0">
+				<thead>
+					<tr>
+						<th scope="col"></th>
+						<th scope="col">最小</th>
+						<th scope="col">推奨</th>
+						<th scope="col">備考</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row" class="fw-normal">メモリ</th>
+						<td>16 GB</td>
+						<td>32 GB+</td>
+						<td class="text-secondary">8 GB でも動作を確認していますが、Java のヒープサイズの設定を上げる必要があります。レイヤーやテクスチャアトラスの多い重いモデルでは、16 GB 未満のシステムでメモリが足りなくなることがあります。</td>
+					</tr>
+					<tr>
+						<th scope="row" class="fw-normal">CPU</th>
+						<td>4 コア</td>
+						<td>-</td>
+						<td class="text-secondary">第4世代 Intel i7 を搭載した2014年モデルの MacBook Pro では、パフォーマンスモードを有効にして、かろうじて許容できる動作でした。これより新しいシステムなら、おそらく問題ありません。</td>
+					</tr>
+					<tr>
+						<th scope="row" class="fw-normal">オペレーティングシステム</th>
+						<td>
+							Windows 10/11
+							<br />
+							MacOS 11+ (Intel)
+							<br />
+							-
+							<br />
+							Ubuntu 22
+						</td>
+						<td>
+							-
+							<br />
+							MacOS 15+ (ARM64)
+							<br />
+							Fedora 44
+							<br />
+							Ubuntu 26
+						</td>
+						<td class="text-secondary">動作を確認したプラットフォームです。これより古いオペレーティングシステムでは、JAR 版が必要になることがあります。</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</section>
+
+
+<section id="features" class="py-5 border-top">
+	<div class="container">
+		<h2 class="h1">2D人形制作のために</h2>
+		<p class="lead text-secondary mb-5" style="max-width: 44rem">ひとつの共通コードベースとモダンな UI で、お手持ちの CMO3 や MOC3 の人形をそのまま扱えます。</p>
+
+		<div class="row g-4 mb-5">
+			<div class="col-md-6 col-lg-4">
+				<div class="feature-icon mb-3">
+					<svg class="icon" aria-hidden="true"><use href="#i-monitor" /></svg>
+				</div>
+				<h3 class="h5">どの OS でも動作</h3>
+				<p class="text-secondary mb-0">現在は Windows、MacOS、Linux の x64 と arm64 に対応しています。Android と iPadOS は開発ロードマップにあります。</p>
+			</div>
+			<div class="col-md-6 col-lg-4">
+				<div class="feature-icon mb-3">
+					<svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg>
+				</div>
+				<h3 class="h5">液晶タブレットとペンタブレット</h3>
+				<p class="text-secondary mb-0">液晶ペンタブレットでの作業を想定し、ペン入力を中心にインターフェースを設計しています。</p>
+			</div>
+			<div class="col-md-6 col-lg-4">
+				<div class="feature-icon mb-3">
+					<svg class="icon" aria-hidden="true"><use href="#i-repeat" /></svg>
+				</div>
+				<h3 class="h5">Cubism Editor との相互運用</h3>
+				<p class="text-secondary mb-0">公式エディターとバイト単位で互換性のある <code>.cmo3</code> プロジェクトを開いたり保存したりできます。Cubism Editor 4.2 から 5.4 で動作確認済みです。</p>
+			</div>
+			<div class="col-md-6 col-lg-4">
+				<div class="feature-icon mb-3">
+					<svg class="icon" aria-hidden="true"><use href="#i-package" /></svg>
+				</div>
+				<h3 class="h5">MOC3 の入出力</h3>
+				<p class="text-secondary mb-0">ランタイム配布用の <code>.moc3</code> を、サイドカーファイルとともにインポート・エクスポートできます。</p>
+			</div>
+			<div class="col-md-6 col-lg-4">
+				<div class="feature-icon mb-3">
+					<svg class="icon" aria-hidden="true"><use href="#i-layers" /></svg>
+				</div>
+				<h3 class="h5">業界標準のアートワーク形式に対応</h3>
+				<p class="text-secondary mb-0">Krita（<code>.kra</code>）、Photoshop（<code>.psd</code>）、Clip Studio Paint（<code>.clip</code>）のレイヤー付きファイルをそのまま取り込めます。</p>
+			</div>
+			<div class="col-md-6 col-lg-4">
+				<div class="feature-icon mb-3">
+					<svg class="icon" aria-hidden="true"><use href="#i-layout" /></svg>
+				</div>
+				<h3 class="h5">解像度に依存しないモダンな UI</h3>
+				<p class="text-secondary mb-0">Kotlin と Compose Multiplatform で構築されており、コマンドパレットやパイメニューを備え、高解像度ディスプレイにも対応しています。</p>
+			</div>
+		</div>
+
+		<h3 class="h5 mb-3">ファイル形式</h3>
+		<div class="table-responsive">
+			<table class="table table-sm align-middle mb-2" style="max-width: 44rem">
+				<thead>
+					<tr>
+						<th scope="col">形式</th>
+						<th scope="col">読み込み</th>
+						<th scope="col">書き出し</th>
+						<th scope="col">備考</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row" class="fw-normal"><code>.uma</code></th>
+						<td>対応</td>
+						<td>対応</td>
+						<td class="text-secondary">Umamo 独自の UMA モデル</td>
+					</tr>
+					<tr>
+						<th scope="row" class="fw-normal"><code>.cmo3</code></th>
+						<td>対応</td>
+						<td>対応</td>
+						<td class="text-secondary">Cubism Editor のモデル。Cubism 5.4 まで対応。</td>
+					</tr>
+					<tr>
+						<th scope="row" class="fw-normal"><code>.moc3</code></th>
+						<td>対応</td>
+						<td>対応</td>
+						<td class="text-secondary">Cubism のランタイム配布用モデル。Cubism 5.4 まで対応。</td>
+					</tr>
+					<tr>
+						<th scope="row" class="fw-normal"><code>.kra</code></th>
+						<td>対応</td>
+						<td>—</td>
+						<td class="text-secondary">Krita</td>
+					</tr>
+					<tr>
+						<th scope="row" class="fw-normal"><code>.psd</code></th>
+						<td>対応</td>
+						<td>—</td>
+						<td class="text-secondary">Photoshop</td>
+					</tr>
+					<tr>
+						<th scope="row" class="fw-normal"><code>.clip</code></th>
+						<td>一部対応</td>
+						<td>—</td>
+						<td class="text-secondary">Clip Studio Paint</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="small text-secondary mb-0">
+			ファイル形式の問題を見つけたら、サンプルファイルを添えて <a href="https://github.com/umamoorg/umamo/issues">Issue を作成</a>してください。
+		</p>
+	</div>
+</section>
+
+
+<section id="screenshots" class="py-5 border-top">
+	<div class="container">
+		<h2 class="h1">スクリーンショット</h2>
+		<p class="lead text-secondary mb-4">画像をクリックすると拡大します。</p>
+
+		<div class="row g-4 gallery">
+			<div class="col-md-6">
+				<figure>
+					<button type="button" class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightbox" data-src="/assets/umamo-screenshot.webp" data-alt="ビューポートに人形を表示した Umamo のモデリングワークスペース。" data-caption="モデリングワークスペース: パラメータ、ビューポート、アウトライナー、キーフォームシート。">
+						<img src="/assets/umamo-screenshot.webp" width="1890" height="1273" loading="lazy" alt="ビューポートに人形を表示した Umamo のモデリングワークスペース。" />
+					</button>
+					<figcaption class="small text-secondary mt-2">モデリングワークスペース: 左にパラメータ、右にアウトライナーとメッシュのプロパティ、下にキーフォームシート。</figcaption>
+				</figure>
+			</div>
+
+			<div class="col-md-6">
+				<figure>
+					<button type="button" class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightbox" data-src="/assets/umamo-screenshot-uv.webp" data-alt="2D ビューポートに人形、UV ビューポートにテクスチャを表示した Umamo のテクスチャワークスペース。" data-caption="テクスチャワークスペース: アトラスページをピン留めした、オブジェクトモードの UV エディター。">
+						<img src="/assets/umamo-screenshot-uv.webp" width="1890" height="1273" loading="lazy" alt="2D ビューポートに人形、UV ビューポートにテクスチャを表示した Umamo のテクスチャワークスペース。" />
+					</button>
+					<figcaption class="small text-secondary mt-2">テクスチャワークスペース: アトラスページをピン留めした、オブジェクトモードの UV エディター。</figcaption>
+				</figure>
+			</div>
+		</div>
+	</div>
+</section>
+
+
+<section id="faq" class="py-5 border-top">
+	<div class="container">
+		<h2 class="h1 mb-4">よくある質問</h2>
+		<div class="accordion" id="faq-accordion" style="max-width: 52rem">
+			<div class="accordion-item">
+				<h3 class="accordion-header">
+					<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-1" aria-expanded="true" aria-controls="faq-1">Umamo プロジェクトを金銭的に支援できますか？</button>
+				</h3>
+				<div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#faq-accordion">
+					<div class="accordion-body">Umamo は完全にオープンソースで無料ですが、プロジェクトを支援したい場合は、<a href="https://patreon.com/Azxiana">Patreon に参加</a>するか、<a href="https://ko-fi.com/azxiana">Ko-fi で1回限りの寄付</a>を送ることができます。いただいた資金はすべて、ホスティング費用、テスト用ハードウェア、プラットフォームの開発者登録料に直接使われます。余った資金は将来のために積み立てるか、Umamo プロジェクトと協力しているほかのオープンソースプロジェクトに分配します。</div>
+				</div>
+			</div>
+			<div class="accordion-item">
+				<h3 class="accordion-header">
+					<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-2" aria-expanded="false" aria-controls="faq-2">Umamo でアニメーションは作れますか？</button>
+				</h3>
+				<div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#faq-accordion">
+					<div class="accordion-body">アニメーションへの対応は、2027年夏の開発ロードマップにあります。これは長期的な目標です。まずはモデリング、UV エディター、物理演算のインターフェースを仕上げることが最優先事項です。</div>
+				</div>
+			</div>
+			<div class="accordion-item">
+				<h3 class="accordion-header">
+					<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-3" aria-expanded="false" aria-controls="faq-3">Umamo が Cubism、Krita、Clip Studio Paint の新しいバージョンのファイル形式にまだ対応していません。対応してもらえますか？</button>
+				</h3>
+				<div id="faq-3" class="accordion-collapse collapse" data-bs-parent="#faq-accordion">
+					<div class="accordion-body">はい。まず<a href="https://github.com/umamoorg/umamo/issues">同じ問題がすでに報告されていないか検索</a>し、なければ問題の内容を書いて<a href="https://github.com/umamoorg/umamo/issues/new">新しい Issue を作成</a>してください。</div>
+				</div>
+			</div>
+			<div class="accordion-item">
+				<h3 class="accordion-header">
+					<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-4" aria-expanded="false" aria-controls="faq-4">Umamo でプロジェクトが壊れて作業が失われました！助けて！</button>
+				</h3>
+				<div id="faq-4" class="accordion-collapse collapse" data-bs-parent="#faq-accordion">
+					<div class="accordion-body">現在の Umamo は、テスト用に公開しているアルファ版のソフトウェアです。必ず定期的にファイルの<strong>バックアップ</strong>を取ってください。試すときは専用のコピーを作り、元のファイルは使わないでください。</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+
+<section id="support" class="py-5 border-top">
+	<div class="container">
+		<div class="row align-items-center g-4">
+			<div class="col-lg-8">
+				<h2 class="h1">プロジェクトを支援する</h2>
+				<p class="mb-0 text-secondary">Umamo はこれからもずっと無料です。お役に立てたなら、継続的なご支援や1回限りの寄付が、開発費やハードウェア費用の支えになります。</p>
+			</div>
+			<div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+				<a class="btn btn-primary d-inline-flex align-items-center gap-2" href="https://patreon.com/Azxiana" rel="noopener">
+					<svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg>
+					Patreon
+				</a>
+				<a class="btn btn-outline-primary d-inline-flex align-items-center gap-2" href="https://ko-fi.com/azxiana" rel="noopener">
+					<svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg>
+					Ko-fi
+				</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+		</main>
+
+		<footer class="py-5 border-top small text-secondary">
+	<div class="container">
+		<div class="row g-4">
+			<div class="col-md-5">
+				<div class="d-flex align-items-center gap-2 mb-2">
+					<img src="/assets/umamo-icon.png" class="pixel-icon" width="24" height="24" alt="" />
+					<span class="fw-semibold text-body">Umamo</span>
+				</div>
+				<p class="mb-0">
+					<a href="https://github.com/umamoorg/umamo/blob/master/LICENSE">GNU GPL v3</a> ライセンスで配布されるフリーソフトウェアです。Kotlin Multiplatform と Compose で作られています。Umamo のマスコットキャラクターである馬の女の子「Erica Tamamo」の権利はすべて留保されています（All Rights Reserved）。
+				</p>
+			</div>
+			<div class="col-md-7">
+				<ul class="list-inline mb-3">
+					<li class="list-inline-item"><a href="https://github.com/umamoorg/umamo">GitHub</a></li>
+					<li class="list-inline-item"><a href="https://github.com/umamoorg/umamo/releases">リリース</a></li>
+					<li class="list-inline-item"><a href="https://github.com/umamoorg/umamo/issues">Issue</a></li>
+					<li class="list-inline-item"><a href="https://github.com/umamoorg/umamo/blob/master/CHANGELOG.md">変更履歴</a></li>
+					<li class="list-inline-item"><a href="https://github.com/umamoorg/umamo/blob/master/CREDITS.md">クレジット</a></li>
+					<li class="list-inline-item"><a href="https://github.com/umamoorg/umamoorg">サイトのソース</a></li>
+				</ul>
+				<ul class="list-inline mb-3">
+					<li class="list-inline-item"><a href="/" lang="en" hreflang="en">English</a></li>
+					<li class="list-inline-item"><a href="/ja/" lang="ja" hreflang="ja">日本語</a></li>
+				</ul>
+				<p class="mb-0">
+					Umamo は、コミュニティが開発する独立したプロジェクトです。<strong>株式会社Live2D</strong>（旧 株式会社サイバーノイズ）およびその関連会社と<strong>提携しておらず、認可、推奨、後援も受けていません</strong>。「Live2D®」と「Cubism」は、日本およびその他の国における株式会社Live2Dの商標です。その他の商標はすべて、それぞれの所有者に帰属します。これらの商標は、ファイル形式の互換性を説明する目的でのみ使用しており、<strong>推奨、提携、後援を示すものではありません</strong>。
+				</p>
+			</div>
+		</div>
+	</div>
+</footer>
+
+
+		
+
+<div class="modal fade" id="lightbox" tabindex="-1" aria-labelledby="lightbox-caption" aria-hidden="true">
+	<div class="modal-dialog modal-xl modal-dialog-centered">
+		<div class="modal-content bg-black">
+			<div class="modal-body p-0">
+				<img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" />
+			</div>
+			<div class="modal-footer justify-content-between border-0 py-2">
+				<p class="mb-0 small text-secondary" id="lightbox-caption" data-lightbox-caption></p>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">閉じる</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+		<!-- Bootstrap, because of course it is Bootstrap. -->
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+		
+<script src="/js/site.8efdf81c019dccbf8d91fac3e07fa97d3e920e8c7c8e949d0c125267dcdb5dd3.js"></script>
+
+	</body>
+</html>
