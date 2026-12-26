@@ -4,13 +4,32 @@ The landing page for [Umamo](https://github.com/umamoorg/umamo), an open-source 
 
 ## Preview Locally
 
-You can use a Python HTTP server to quickly preview the site.
+The site is built with [Hugo](https://gohugo.io/) 0.173.1 or newer.  See [Hugo's installation instructions](https://gohugo.io/installation/), or run `brew install hugo` if you use Homebrew.
 
 ```sh
-python3 -m http.server 8000 -d src
+hugo server
 ```
 
-Then open <http://localhost:8000>.
+Then open <http://localhost:1313>.  The page reloads whenever you save a file.
+
+## Build
+
+```sh
+hugo build --cleanDestinationDir
+```
+
+This writes the finished site to `public/`, which is the folder a web server should serve.
+
+## Layout
+
+| Path                                        | Contents                                                                                                 |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `layouts/home.html`                         | The landing page.                                                                                        |
+| `src/pledge.html`                           | The Umamo Project Pledge.                                                                                |
+| `layouts/baseof.html`, `layouts/_partials/` | The parts every page shares: `<head>`, icons, navigation, and footer.                                    |
+| `content/_index.md`                         | The landing page's title and descriptions.                                                               |
+| `src/`                                      | Everything besides the pledge is copied to the site as is: images, CSS, JavaScript, and the signing key. |
+| `hugo.toml`                                 | The site configuration.                                                                                  |
 
 ## Bumping the Release Version
 

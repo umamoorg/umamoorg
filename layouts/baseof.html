@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}" data-bs-theme="dark">
+	<head>
+		{{ partial "head.html" . }}
+	</head>
+	<body>
+		{{ partial "icons.html" . }}
+
+		<a class="visually-hidden-focusable" href="#main">Skip to content</a>
+
+		{{ partial "nav.html" . }}
+
+		<main id="main">
+			{{ block "main" . }}{{ end }}
+		</main>
+
+		{{ partial "footer.html" . }}
+
+		{{ block "modals" . }}{{ end }}
+
+		{{ "<!-- Bootstrap, because of course it is Bootstrap. -->" | safeHTML }}
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+		{{ block "scripts" . }}{{ end }}
+	</body>
+</html>

@@ -1,0 +1,32 @@
+# umamo.org is built with Hugo.  "hugo build" writes the finished site to public/.
+baseURL = "https://umamo.org/"
+title = "Umamo"
+locale = "en"
+defaultContentLanguage = "en"
+
+# The site is two pages, so skip the listing pages and feeds Hugo makes by default.
+disableKinds = ["404", "rss", "section", "sitemap", "taxonomy", "term"]
+disableHugoGeneratorInject = true
+
+# The version the site was last checked with.  Hugo warns if yours is older.
+[module.hugoVersion]
+min = "0.173.1"
+
+[[module.mounts]]
+source = "content"
+target = "content"
+
+# The pledge links to its own Git history at src/pledge.html, so it has to stay at that path.
+[[module.mounts]]
+source = "src/pledge.html"
+target = "content/pledge.html"
+
+# Everything else in src/ is copied to the site as is.
+[[module.mounts]]
+source = "src"
+target = "static"
+files = ["! /pledge.html"]
+
+# Hugo refuses HTML content files unless they are allowed here.  The pledge is one.
+[security]
+allowContent = ["^text/html$", "^text/markdown$"]

@@ -1,230 +1,112 @@
-<!doctype html>
-<html lang="en" data-bs-theme="dark">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>Project Pledge - Umamo</title>
-		<meta name="description" content="The Umamo Project Pledge: Long-term maintenance, no AI features, no analytics, no accounts, no advertisements, and an open source application and open file format." />
-		<link rel="canonical" href="https://umamo.org/pledge.html" />
+---
+title: "Project Pledge - Umamo"
+description: "The Umamo Project Pledge: Long-term maintenance, no AI features, no analytics, no accounts, no advertisements, and an open source application and open file format."
+shareDescription: "The promises the Umamo maintainer makes about how the project is maintained, what it will never do, and how it stays open."
+url: /pledge.html
+---
+<!-- =============================HEADER============================= -->
+<header class="hero" id="top">
+	<div class="container text-center">
+		<img src="/assets/umamo-icon.png" class="pixel-icon mb-3" width="96" height="96" alt="Umamo mascot" />
+		<h1 class="display-4">Umamo Project Pledge</h1>
+		<div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+			<span class="badge rounded-pill text-bg-primary">Version 1</span>
+			<span class="badge rounded-pill text-bg-secondary"><time datetime="2026-12">December 2026</time></span>
+		</div>
+	</div>
+</header>
 
-		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content="Umamo" />
-		<meta property="og:title" content="Project Pledge - Umamo" />
-		<meta property="og:description" content="The promises the Umamo maintainer makes about how the project is maintained, what it will never do, and how it stays open." />
-		<meta property="og:url" content="https://umamo.org/pledge.html" />
-		<meta property="og:image" content="https://umamo.org/assets/umamo-screenshot.webp" />
-		<meta name="twitter:card" content="summary_large_image" />
+<!-- =============================PLEDGE============================= -->
+<section class="py-5 mt-4 border-top">
+	<div class="container">
+		<div class="pledge">
+			<p class="lead mb-4">I, Azxiana, pledge that:</p>
 
-		<link rel="icon" href="assets/favicon.ico" sizes="any" />
-		<link rel="icon" type="image/png" href="assets/umamo-icon.png" />
-		<link rel="apple-touch-icon" href="assets/umamo-icon.png" />
-		<meta name="theme-color" content="#141416" />
-
-		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
-		<link rel="stylesheet" href="css/site.css" />
-	</head>
-	<body>
-		<svg xmlns="http://www.w3.org/2000/svg" style="display: none" aria-hidden="true">
-			<symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-				<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-				<path d="M15 3h6v6" />
-				<path d="M10 14L21 3" />
-			</symbol>
-			<symbol id="i-patreon" viewBox="0 0 512 512" fill="currentColor">
-				<path d="M490 153.8c-.1-65.4-51-119-110.7-138.3-74.2-24-172-20.5-242.9 12.9-85.8 40.5-112.8 129.3-113.8 217.8-.8 72.8 6.4 264.4 114.6 265.8 80.3 1 92.3-102.5 129.5-152.3 26.4-35.5 60.5-45.5 102.4-55.9 72-17.8 121.1-74.7 121-150l-.1 0z"/>
-			</symbol>
-			<symbol id="i-kofi" viewBox="0 0 512 512" fill="currentColor">
-				<path d="M249.8 75c89.8 0 113 1.1 146.3 4.4 78.1 7.8 123.6 56 123.6 125.2l0 8.9c0 64.3-47.1 116.9-110.8 122.4-5 16.6-12.8 33.2-23.3 49.9-24.4 37.7-73.1 85.3-162.9 85.3l-17.7 0c-73.1 0-129.7-31.6-163.5-89.2-29.9-50.4-33.8-106.4-33.8-181.2 0-73.7 44.4-113.6 96.4-120.2 39.3-5 88.1-5.5 145.7-5.5zm0 41.6c-60.4 0-103.6 .5-136.3 5.5-46 6.7-64.3 32.7-64.3 79.2l.2 25.7c1.2 57.3 7.1 97.1 27.5 134.5 26.6 49.3 74.8 68.2 129.7 68.2l17.2 0c72 0 107-34.9 126.3-65.4 9.4-15.5 17.7-32.7 22.2-54.3l3.3-13.8 19.9 0c44.3 0 82.6-36 82.6-82l0-8.3c0-51.5-32.2-78.7-88.1-85.3-31.6-2.8-50.4-3.9-140.2-3.9zM267 169.2c38.2 0 64.8 31.6 64.8 67 0 32.7-18.3 61-42.1 83.1-15 15-39.3 30.5-55.9 40.5-4.4 2.8-10 4.4-16.7 4.4-5.5 0-10.5-1.7-15.5-4.4-16.6-10-41-25.5-56.5-40.5-21.8-20.8-39.2-46.9-41.3-77l-.2-6.1c0-35.5 25.5-67 64.3-67 22.7 0 38.8 11.6 49.3 27.7 11.6-16.1 27.2-27.7 49.9-27.7zm122.5-3.9c28.3 0 43.8 16.6 43.8 43.2s-15.5 42.7-43.8 42.7c-8.9 0-13.8-5-13.8-11.7l0-62.6c0-6.7 5-11.6 13.8-11.6z"/>
-			</symbol>
-			<symbol id="i-discord" viewBox="0 0 126.644 96" fill="currentColor">
-				<path d="M81.15,0c-1.2376,2.1973-2.3489,4.4704-3.3591,6.794-9.5975-1.4396-19.3718-1.4396-28.9945,0-.985-2.3236-2.1216-4.5967-3.3591-6.794-9.0166,1.5407-17.8059,4.2431-26.1405,8.0568C2.779,32.5304-1.6914,56.3725.5312,79.8863c9.6732,7.1476,20.5083,12.603,32.0505,16.0884,2.6014-3.4854,4.8998-7.1981,6.8698-11.0623-3.738-1.3891-7.3497-3.1318-10.8098-5.1523.9092-.6567,1.7932-1.3386,2.6519-1.9953,20.281,9.547,43.7696,9.547,64.0758,0,.8587.7072,1.7427,1.3891,2.6519,1.9953-3.4601,2.0457-7.0718,3.7632-10.835,5.1776,1.97,3.8642,4.2683,7.5769,6.8698,11.0623,11.5419-3.4854,22.3769-8.9156,32.0509-16.0631,2.626-27.2771-4.496-50.9172-18.817-71.8548C98.9811,4.2684,90.1918,1.5659,81.1752.0505l-.0252-.0505ZM42.2802,65.4144c-6.2383,0-11.4159-5.6575-11.4159-12.6535s4.9755-12.6788,11.3907-12.6788,11.5169,5.708,11.4159,12.6788c-.101,6.9708-5.026,12.6535-11.3907,12.6535ZM84.3576,65.4144c-6.2637,0-11.3907-5.6575-11.3907-12.6535s4.9755-12.6788,11.3907-12.6788,11.4917,5.708,11.3906,12.6788c-.101,6.9708-5.026,12.6535-11.3906,12.6535Z"/>
-			</symbol>
-		</svg>
-
-		<a class="visually-hidden-focusable" href="#main">Skip to content</a>
-
-		<nav class="navbar navbar-expand-md sticky-top border-bottom bg-body">
-			<div class="container">
-				<a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-					<img src="assets/umamo-icon.png" class="pixel-icon" width="28" height="28" alt="" />
-					<span class="fw-semibold">Umamo</span>
-				</a>
-				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
-					<span class="navbar-toggler-icon"></span>
-				</button>
-				<div class="collapse navbar-collapse" id="site-nav">
-					<ul class="navbar-nav me-auto mb-2 mb-md-0">
-						<li class="nav-item"><a class="nav-link" href="index.html#download">Download</a></li>
-						<li class="nav-item"><a class="nav-link" href="index.html#features">Features</a></li>
-						<li class="nav-item"><a class="nav-link" href="index.html#screenshots">Screenshots</a></li>
-						<li class="nav-item"><a class="nav-link" href="index.html#faq">FAQ</a></li>
-						<li class="nav-item"><a class="nav-link" href="index.html#support">Support</a></li>
-						<li class="nav-item"><a class="nav-link" href="/pledge.html">Pledge</a></li>
-						<li class="nav-item d-flex align-items-center ms-md-2">
-							<a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1" href="https://discord.gg/TRAhW5Uc2t" rel="noopener">
-								<svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg>
-								Discord
-							</a>
-						</li>
-					</ul>
-					<div class="d-flex flex-wrap gap-2">
-						<a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1" href="https://patreon.com/Azxiana" rel="noopener">
-							<svg class="icon" aria-hidden="true"><use href="#i-patreon" /></svg>
-							Patreon
-						</a>
-						<a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1" href="https://ko-fi.com/azxiana" rel="noopener">
-							<svg class="icon" aria-hidden="true"><use href="#i-kofi" /></svg>
-							Ko-fi
-						</a>
-						<a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1" href="https://github.com/umamoorg/umamo" rel="noopener">
-							GitHub
-							<svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
-						</a>
+			<ol class="pledge-list list-unstyled mb-0">
+				<li class="pledge-item" id="pledge-1">
+					<div class="pledge-body">
+						<h2 class="h4">I will maintain Umamo for the next ten years at a minimum.</h2>
+						<p>I will maintain Umamo for at least ten years from the date of this pledge.  This also means that I will assign other maintainers to take over if I'm unable to continue.  In the age of AI generated projects that rapidly appear and then are never maintained I feel that it is important to commit to a project.  I have been a vtuber since 2018 and I don't plan to stop.</p>
 					</div>
-				</div>
+				</li>
+
+				<li class="pledge-item" id="pledge-2">
+					<div class="pledge-body">
+						<h2 class="h4">I will not allow slop code submissions, human or AI, to be accepted into the project.</h2>
+						<p>All submissions must be understood by the author, documented, tested, and align with project standards.  Authors are responsible for all submitted code, even if it is AI generated.  This rule is meant to be realistic.  I can't always determine if someone generated code unless they outright tell me.  Regardless, human maintainers will always have the final say on contributions.</p>
+					</div>
+				</li>
+
+				<li class="pledge-item" id="pledge-3">
+					<div class="pledge-body">
+						<h2 class="h4">Umamo will not build in or ship AI features.</h2>
+						<p>Umamo will not include in the application generative AI such as Large Language Models(LLMs) and image generation.  Umamo is a tool to make creations by humans.</p>
+					</div>
+				</li>
+
+				<li class="pledge-item" id="pledge-4">
+					<div class="pledge-body">
+						<h2 class="h4">Umamo will never collect analytics and will never use your data.</h2>
+						<p>Umamo will never collect analytics and your data will never be transmitted anywhere.  If any feature requires network access it will be documented and require permission to use.</p>
+						<p>Your work, models, and files are your own.  Any output created with Umamo is your own and no restrictions are placed on it.  It will never be used to train AI.</p>
+					</div>
+				</li>
+
+				<li class="pledge-item" id="pledge-5">
+					<div class="pledge-body">
+						<h2 class="h4">Umamo will never require an account to use.</h2>
+						<p>All features of Umamo will work without requiring an account.  Requiring an account is a route to lock-in and collecting analytics, so I won't allow it.</p>
+					</div>
+				</li>
+
+				<li class="pledge-item" id="pledge-6">
+					<div class="pledge-body">
+						<h2 class="h4">Umamo will never place advertisements in the application.</h2>
+						<p>Advertisements and sponsored content will never be a part of Umamo.  No features will ever be locked behind a paywall.</p>
+					</div>
+				</li>
+
+				<li class="pledge-item" id="pledge-7">
+					<div class="pledge-body">
+						<h2 class="h4">Umamo will remain open source and free of cost to all.</h2>
+						<p>Umamo's source code is available under the GPLv3 license and it will always remain available under a free software license.  Anyone can read it, modify it, redistribute it, and fork it.</p>
+						<p>Umamo is free everywhere that it is distributed for free.  This includes the desktop operating systems Windows, Linux, and MacOS distributed from umamo.org and GitHub.  Distribution stores, such as Steam, the Apple App Store, and the Google Play Store may cost a small fee to cover the distribution costs imposed by those platforms.</p>
+					</div>
+				</li>
+
+				<li class="pledge-item" id="pledge-8">
+					<div class="pledge-body">
+						<h2 class="h4">The UMA puppet format and its specification are open.</h2>
+						<p>The UMA file format and its specification are openly published under an open source license.  The specification is public, versioned, and allows contributions.</p>
+					</div>
+				</li>
+
+				<li class="pledge-item" id="pledge-9">
+					<div class="pledge-body">
+						<h2 class="h4">Donors and sponsors of the project do not get a say in project direction.</h2>
+						<p>Donations and sponsorships are welcome and appreciated.  However, they do not get a say in the project's direction.  Just like anyone else, they may request features with no expectation that any will be built.  I also will not accept requests that conflict with this pledge.</p>
+					</div>
+				</li>
+
+				<li class="pledge-item" id="pledge-10">
+					<div class="pledge-body">
+						<h2 class="h4">AI has not and will not be used to reverse engineer any proprietary code or file formats.</h2>
+						<p>Umamo contains no proprietary code and has not been derived from proprietary code.  Support for third-party file formats comes from independent analysis and published standards.  AI will not be used to reverse engineer proprietary code or file formats.  Every maintainer and successor of this pledge is bound by the same rule.</p>
+					</div>
+				</li>
+
+				<li class="pledge-item" id="pledge-11">
+					<div class="pledge-body">
+						<h2 class="h4">This pledge can be changed, but should only be strengthened.</h2>
+						<p>These promises bind myself along with current and future maintainers of the project.  This pledge is stored in <a href="https://github.com/umamoorg/umamoorg/commits/master/src/pledge.html" rel="noopener">version control and its change history</a> can be viewed by anyone.  It can not be changed without anyone noticing.</p>
+					</div>
+				</li>
+			</ol>
+
+			<div class="pledge-signature border-top pt-4 mt-2">
+				<p class="mb-0 mt-2 h4">--Azxiana</p>
+				<img src="/assets/halo.webp" width="200" height="200" alt="Azxiana's signature, a red halo." />
 			</div>
-		</nav>
-
-		<main id="main">
-			<!-- =============================HEADER============================= -->
-			<header class="hero" id="top">
-				<div class="container text-center">
-					<img src="assets/umamo-icon.png" class="pixel-icon mb-3" width="96" height="96" alt="Umamo mascot" />
-					<h1 class="display-4">Umamo Project Pledge</h1>
-					<div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
-						<span class="badge rounded-pill text-bg-primary">Version 1</span>
-						<span class="badge rounded-pill text-bg-secondary"><time datetime="2026-12">December 2026</time></span>
-					</div>
-				</div>
-			</header>
-
-			<!-- =============================PLEDGE============================= -->
-			<section class="py-5 mt-4 border-top">
-				<div class="container">
-					<div class="pledge">
-						<p class="lead mb-4">I, Azxiana, pledge that:</p>
-
-						<ol class="pledge-list list-unstyled mb-0">
-							<li class="pledge-item" id="pledge-1">
-								<div class="pledge-body">
-									<h2 class="h4">I will maintain Umamo for the next ten years at a minimum.</h2>
-									<p>I will maintain Umamo for at least ten years from the date of this pledge.  This also means that I will assign other maintainers to take over if I'm unable to continue.  In the age of AI generated projects that rapidly appear and then are never maintained I feel that it is important to commit to a project.  I have been a vtuber since 2018 and I don't plan to stop.</p>
-								</div>
-							</li>
-
-							<li class="pledge-item" id="pledge-2">
-								<div class="pledge-body">
-									<h2 class="h4">I will not allow slop code submissions, human or AI, to be accepted into the project.</h2>
-									<p>All submissions must be understood by the author, documented, tested, and align with project standards.  Authors are responsible for all submitted code, even if it is AI generated.  This rule is meant to be realistic.  I can't always determine if someone generated code unless they outright tell me.  Regardless, human maintainers will always have the final say on contributions.</p>
-								</div>
-							</li>
-
-							<li class="pledge-item" id="pledge-3">
-								<div class="pledge-body">
-									<h2 class="h4">Umamo will not build in or ship AI features.</h2>
-									<p>Umamo will not include in the application generative AI such as Large Language Models(LLMs) and image generation.  Umamo is a tool to make creations by humans.</p>
-								</div>
-							</li>
-
-							<li class="pledge-item" id="pledge-4">
-								<div class="pledge-body">
-									<h2 class="h4">Umamo will never collect analytics and will never use your data.</h2>
-									<p>Umamo will never collect analytics and your data will never be transmitted anywhere.  If any feature requires network access it will be documented and require permission to use.</p>
-									<p>Your work, models, and files are your own.  Any output created with Umamo is your own and no restrictions are placed on it.  It will never be used to train AI.</p>
-								</div>
-							</li>
-
-							<li class="pledge-item" id="pledge-5">
-								<div class="pledge-body">
-									<h2 class="h4">Umamo will never require an account to use.</h2>
-									<p>All features of Umamo will work without requiring an account.  Requiring an account is a route to lock-in and collecting analytics, so I won't allow it.</p>
-								</div>
-							</li>
-
-							<li class="pledge-item" id="pledge-6">
-								<div class="pledge-body">
-									<h2 class="h4">Umamo will never place advertisements in the application.</h2>
-									<p>Advertisements and sponsored content will never be a part of Umamo.  No features will ever be locked behind a paywall.</p>
-								</div>
-							</li>
-
-							<li class="pledge-item" id="pledge-7">
-								<div class="pledge-body">
-									<h2 class="h4">Umamo will remain open source and free of cost to all.</h2>
-									<p>Umamo's source code is available under the GPLv3 license and it will always remain available under a free software license.  Anyone can read it, modify it, redistribute it, and fork it.</p>
-									<p>Umamo is free everywhere that it is distributed for free.  This includes the desktop operating systems Windows, Linux, and MacOS distributed from umamo.org and GitHub.  Distribution stores, such as Steam, the Apple App Store, and the Google Play Store may cost a small fee to cover the distribution costs imposed by those platforms.</p>
-								</div>
-							</li>
-
-							<li class="pledge-item" id="pledge-8">
-								<div class="pledge-body">
-									<h2 class="h4">The UMA puppet format and its specification are open.</h2>
-									<p>The UMA file format and its specification are openly published under an open source license.  The specification is public, versioned, and allows contributions.</p>
-								</div>
-							</li>
-
-							<li class="pledge-item" id="pledge-9">
-								<div class="pledge-body">
-									<h2 class="h4">Donors and sponsors of the project do not get a say in project direction.</h2>
-									<p>Donations and sponsorships are welcome and appreciated.  However, they do not get a say in the project's direction.  Just like anyone else, they may request features with no expectation that any will be built.  I also will not accept requests that conflict with this pledge.</p>
-								</div>
-							</li>
-
-							<li class="pledge-item" id="pledge-10">
-								<div class="pledge-body">
-									<h2 class="h4">AI has not and will not be used to reverse engineer any proprietary code or file formats.</h2>
-									<p>Umamo contains no proprietary code and has not been derived from proprietary code.  Support for third-party file formats comes from independent analysis and published standards.  AI will not be used to reverse engineer proprietary code or file formats.  Every maintainer and successor of this pledge is bound by the same rule.</p>
-								</div>
-							</li>
-
-							<li class="pledge-item" id="pledge-11">
-								<div class="pledge-body">
-									<h2 class="h4">This pledge can be changed, but should only be strengthened.</h2>
-									<p>These promises bind myself along with current and future maintainers of the project.  This pledge is stored in <a href="https://github.com/umamoorg/umamoorg/commits/master/src/pledge.html" rel="noopener">version control and its change history</a> can be viewed by anyone.  It can not be changed without anyone noticing.</p>
-								</div>
-							</li>
-						</ol>
-
-						<div class="pledge-signature border-top pt-4 mt-2">
-							<p class="mb-0 mt-2 h4">--Azxiana</p>
-							<img src="assets/halo.webp" width="200" height="200" alt="Azxiana's signature, a red halo." />
-						</div>
-					</div>
-				</div>
-			</section>
-		</main>
-
-		<!-- =============================FOOTER============================= -->
-		<footer class="py-5 border-top small text-secondary">
-			<div class="container">
-				<div class="row g-4">
-					<div class="col-md-5">
-						<div class="d-flex align-items-center gap-2 mb-2">
-							<img src="assets/umamo-icon.png" class="pixel-icon" width="24" height="24" alt="" />
-							<span class="fw-semibold text-body">Umamo</span>
-						</div>
-						<p class="mb-0">
-							Free software under distributed under the <a href="https://github.com/umamoorg/umamo/blob/master/LICENSE">GNU GPL v3</a> license. Built with Kotlin Multiplatform and Compose.  Umamo's horse girl mascot character, Erica Tamamo, is All Rights Reserved.
-						</p>
-					</div>
-					<div class="col-md-7">
-						<ul class="list-inline mb-3">
-							<li class="list-inline-item"><a href="https://github.com/umamoorg/umamo">GitHub</a></li>
-							<li class="list-inline-item"><a href="https://github.com/umamoorg/umamo/releases">Releases</a></li>
-							<li class="list-inline-item"><a href="https://github.com/umamoorg/umamo/issues">Issues</a></li>
-							<li class="list-inline-item"><a href="https://github.com/umamoorg/umamo/blob/master/CHANGELOG.md">Changelog</a></li>
-							<li class="list-inline-item"><a href="https://github.com/umamoorg/umamo/blob/master/CREDITS.md">Credits</a></li>
-							<li class="list-inline-item"><a href="https://github.com/umamoorg/umamoorg">Site source</a></li>
-						</ul>
-						<p class="mb-0">
-							Umamo is an independent, community-developed project. It is <strong>not affiliated with, authorized by, endorsed by, or sponsored by Live2D Inc.</strong> (formerly Cybernoids Co., Ltd.) or any of its affiliates. "Live2D®" and "Cubism" are trademarks of Live2D Inc. in Japan and/or other countries; all other trademarks are the property of their respective owners. These marks are used here only nominatively, to describe file-format compatibility, and <strong>no endorsement, affiliation, or sponsorship is implied.</strong>
-						</p>
-					</div>
-				</div>
-			</div>
-		</footer>
-
-		<!-- Bootstrap, because of course it is Bootstrap. -->
-		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-	</body>
-</html>
+		</div>
+	</div>
+</section>
