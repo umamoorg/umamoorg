@@ -1,0 +1,24 @@
+{{- /*
+	One button for every case, with all but the first hidden.  src/js/site.js shows the ones that fit the visitor's system.
+	"default" is what visitors see without JavaScript, and "other" is for systems Umamo does not run on.
+*/ -}}
+{{- $links := partialCached "links.html" . -}}
+{{- $buttons := slice
+	(dict "for" "default" "href" $links.latest_release "label" (T "download_button"))
+	(dict "for" "other" "href" $links.release_notes "label" (T "download_button_other"))
+-}}
+{{- range $target := hugo.Data.release.targets -}}
+	{{- range $ext := $target.installers -}}
+		{{- $label := T "download_button_platform" (dict "platform" $target.label) -}}
+		{{- if gt (len $target.installers) 1 -}}
+			{{- $label = printf "%s (.%s)" $label $ext -}}
+		{{- end -}}
+		{{- $buttons = $buttons | append (dict "for" $target.id "href" (partial "download-url.html" (dict "target" $target.id "ext" $ext)) "label" $label) -}}
+	{{- end -}}
+{{- end -}}
+{{- range $buttons }}
+<a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2{{ if ne .for "default" }} d-none{{ end }}" href="{{ .href }}" data-download="{{ .for }}">
+	<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+	<span>{{ .label }}</span>
+</a>
+{{- end }}

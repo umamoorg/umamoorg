@@ -1,32 +1,100 @@
 # umamo.org is built with Hugo.  "hugo build" writes the finished site to public/.
-baseURL = "https://umamo.org/"
+# The server redirects umamo.org to www.umamo.org.
+baseURL = "https://www.umamo.org/"
 title = "Umamo"
-locale = "en"
 defaultContentLanguage = "en"
 
-# The site is two pages, so skip the listing pages and feeds Hugo makes by default.
-disableKinds = ["404", "rss", "section", "sitemap", "taxonomy", "term"]
+# The site is a few pages, so skip the listing pages and feeds Hugo makes by default.
+disableKinds = ["rss", "section", "sitemap", "taxonomy", "term"]
 disableHugoGeneratorInject = true
+disableDefaultSiteRedirect = true
 
 # The version the site was last checked with.  Hugo warns if yours is older.
 [module.hugoVersion]
 min = "0.173.1"
 
-[[module.mounts]]
-source = "content"
-target = "content"
+# ---- Languages ----
+# The languages of the application, in the same order and with the same names.
+# The text of each is in i18n/<locale>.toml.  To publish a language, have a
+# person proofread its text, then remove its "disabled" line.
+
+[languages.en]
+label = "English"
+locale = "en"
+weight = 1
+
+[languages.ja]
+label = "日本語"
+locale = "ja"
+weight = 2
+disabled = true
+
+[languages.ko]
+label = "한국어"
+locale = "ko"
+weight = 3
+disabled = true
+
+[languages.fr]
+label = "Français"
+locale = "fr"
+weight = 4
+disabled = true
+
+[languages.zh-cn]
+label = "简体中文"
+locale = "zh-CN"
+weight = 5
+disabled = true
+
+[languages.zh-tw]
+label = "繁體中文"
+locale = "zh-TW"
+weight = 6
+disabled = true
+
+[languages.id]
+label = "Bahasa Indonesia"
+locale = "id"
+weight = 7
+disabled = true
+
+# ---- Folders ----
 
 # The pledge links to its own Git history at src/pledge.html, so it has to stay at that path.
 [[module.mounts]]
 source = "src/pledge.html"
 target = "content/pledge.html"
 
+# These two are published with a fingerprint in their names, such as site.1a2b3c.css.
+[[module.mounts]]
+source = "src/css"
+target = "assets/css"
+
+[[module.mounts]]
+source = "src/js"
+target = "assets/js"
+
 # Everything else in src/ is copied to the site as is.
 [[module.mounts]]
 source = "src"
 target = "static"
-files = ["! /pledge.html"]
+files = ["! /pledge.html", "! /css/**", "! /js/**"]
+
+# ---- Text ----
 
 # Hugo refuses HTML content files unless they are allowed here.  The pledge is one.
 [security]
 allowContent = ["^text/html$", "^text/markdown$"]
+
+# Show the text in i18n/ as it was typed: no automatic links and no changed quotation marks.
+[markup.goldmark.extensions]
+linkify = false
+
+[markup.goldmark.extensions.typographer]
+disable = true
+
+# Lets "\ " separate **bold** from the text around it without showing a space, which Japanese and Chinese need.
+[markup.goldmark.extensions.cjk]
+enable = true
+escapedSpace = true

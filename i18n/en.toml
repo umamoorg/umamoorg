@@ -1,0 +1,164 @@
+# English text for umamo.org.  Every other language falls back to it.
+#
+# - `code`, **bold**, and [link text](name) work in sentences.  The name in a
+#   link is an entry in data/links.toml, never an address.  HTML is not allowed.
+# - Keep {{ .version }} and other parts in double braces as they are.
+# - File extensions, product names, and platform names are not translated.
+
+# ---- Page titles and descriptions, shown in browser tabs, search results, and link previews ----
+home_title = "Umamo - Open-source 2D puppet modelling editor"
+home_description = "Umamo is a free, open-source, cross-platform modelling editor for 2D puppet animation with pen and touch support.  Reads and writes Live2D Cubism CMO3 and MOC3 files."
+home_share_description = "A free, cross-platform modelling editor for 2D puppet animation with pen and touch support.  Interoperates with Live2D Cubism CMO3 and MOC3 files."
+
+# ---- Navigation ----
+skip_to_content = "Skip to content"
+nav_toggle = "Toggle navigation"
+nav_language = "Language"
+nav_download = "Download"
+nav_features = "Features"
+nav_screenshots = "Screenshots"
+nav_faq = "FAQ"
+nav_support = "Support"
+nav_pledge = "Pledge"
+
+# ---- Top of the landing page ----
+mascot_alt = "Umamo mascot"
+hero_heading = "Open-source 2D Puppet Modelling"
+hero_lead = "Umamo is a free, cross-platform modelling editor for 2D puppet animation with pen and touch support. It reads and writes Live2D Cubism `.cmo3` and `.moc3` files.  Currently in early development preview to gather user feedback.  [Join our Discord](discord) to participate!"
+hero_badge_status = "Early Development"
+hero_github = "View on GitHub"
+hero_hint = "Windows, MacOS, and Linux · Free and Open Source"
+hero_screenshot_alt = "The Umamo modelling workspace: A parameter panel on the left, a smiling 2D puppet with horse ears in the center viewport, an outliner and mesh properties on the right, and a keyform sheet along the bottom."
+
+# ---- Download buttons ----
+# Shown until the visitor's system is known.
+download_button = "Download Umamo"
+# {{ .platform }} is a name such as Windows (x64).
+download_button_platform = "Download for {{ .platform }}"
+# Shown on systems Umamo does not run on, such as phones.
+download_button_other = "See all downloads"
+download_hint_other = "Umamo runs on Windows, MacOS and Linux. Android tablet support is in progress."
+# Shown after the file name.
+download_note = "No Java required"
+download_note_dmg = "Signed and notarized · No Java required"
+download_note_platforms = "[Other platforms](all_downloads)"
+download_intel_mac = "Intel Mac? [Download the x64 build](intel_mac_jar) instead."
+
+# ---- Download section ----
+download_heading = "Download"
+download_current = "The current build is **Umamo {{ .version }}**, published {{ .date }}."
+download_hint = "Pick your platform from the table."
+download_signing = "**Build Signing:** Windows builds are not signed yet so the Windows' SmartScreen will warn on attempting to install or run them.  Follow the Windows notes below on how to get around it."
+download_all = "All platforms"
+download_table_platform = "Platform"
+download_table_installer = "Installer"
+download_table_installer_note = "Recommended"
+download_table_portable = "Portable"
+download_table_portable_note = "Unpack and run"
+download_table_no_installer = "No installer is published for this platform yet; use the .jar."
+download_table_no_portable = "No portable build is published for this platform yet; use the .jar."
+download_verify = "Verify your download against [SHA256SUMS.txt](checksums)([signature](checksums_signature), [release key](signing_key))"
+download_release_notes = "Release notes"
+download_all_releases = "All releases"
+download_source_code = "Source code"
+download_java = "Installers and portable builds bundle their own Java runtime.  The `.jar` builds need [Java 21 or newer](java) and run anywhere Java does.  Intel Macs use the `.jar` for now."
+
+# ---- Installing ----
+install_heading = "Installing"
+install_windows_download = "Download the `.msi` installer and run it.  The installer installs for your local user only and will exit without confirmation after it is finished."
+# Use the wording Windows itself shows in your language for the quoted message and the two buttons.
+install_windows_smartscreen = "SmartScreen will say “Windows protected your PC”. Choose **More info**, then **Run anyway**."
+install_windows_portable = "Rather not install? Download the `.zip` instead, extract it anywhere you like, and run `Umamo.exe` from the extracted folder.  SmartScreen will warn about it the same way."
+install_macos_arm_download = "Download the `.dmg`, open it, and drag Umamo into Applications."
+install_macos_arm_start = "Start Umamo from Applications."
+install_macos_intel_java = "Install [Java 21 or newer](java) if you don't have it."
+install_macos_intel_run = "Download the Intel `.jar` and double-click it, or run it from Terminal:"
+install_linux_deb = "Download the `.deb` for your architecture and install it:"
+install_linux_rpm_heading = "Fedora and other RPM distributions"
+install_linux_rpm = "The `.rpm` is signed. Import the Umamo release key once, then install it with signature checking turned on:"
+install_linux_fingerprint = "Release key fingerprint:"
+install_linux_other_heading = "Any other distribution"
+install_linux_other = "Unpack the `.tar.gz` and run the launcher:"
+install_linux_other_note = "That's it.  Linux doesn't restrict you from running any application that you wish to run on your computer."
+
+# ---- System requirements ----
+requirements_heading = "System Requirements"
+requirements_minimum = "Minimum"
+requirements_recommended = "Recommended"
+requirements_notes = "Notes"
+requirements_memory = "Memory"
+requirements_memory_note = "8 GB has been tested, but requires raising the Java heap space setting. Heavy models with many layers and texture atlases may run out of memory on systems below 16GB."
+requirements_cpu = "CPU"
+requirements_cpu_minimum = "4 cores"
+requirements_cpu_note = "A 2014 Macbook Pro with an Intel i7 4th Gen, with performance mode turned on, had barely acceptable performance. If your system is newer than this you will probably be fine."
+requirements_os = "Operating system"
+requirements_os_note = "Tested platforms. For older operating systems, you may need to use the JAR based distribution."
+
+# ---- Features ----
+features_heading = "Built for 2D Puppet Work"
+features_lead = "One shared codebase, a modern UI, and works with your existing CMO3 and MOC3 puppets."
+features_platforms_heading = "Runs on any OS"
+features_platforms_text = "Windows, MacOS and Linux today, on x64 and arm64.  Android and iPadOS are on the development roadmap."
+features_pen_heading = "Pen Displays and Tablets"
+features_pen_text = "Made with pen displays in mind by building the interface around pen input."
+features_cubism_heading = "Cubism Editor Interoperability"
+features_cubism_text = "Opens and saves `.cmo3` projects byte-compatible with the official editor.  Tested with Cubism Editor 4.2 to 5.4."
+features_moc3_heading = "MOC3 In and Out"
+features_moc3_text = "Import and export runtime distribution `.moc3` along with their sidecars."
+features_artwork_heading = "Industry Standard Artwork Format Support"
+features_artwork_text = "Bring layered files straight from Krita(`.kra`), Photoshop(`.psd`), and Clip Studio Paint(`.clip`)."
+features_ui_heading = "A modern, resolution-independent UI"
+features_ui_text = "Built with Kotlin and Compose Multiplatform, with a command palette, pie menus, and high resolution display support."
+
+# ---- File formats ----
+formats_heading = "File formats"
+formats_format = "Format"
+formats_read = "Read"
+formats_write = "Write"
+formats_notes = "Notes"
+formats_yes = "Yes"
+formats_partial = "Partial"
+formats_uma_note = "Native UMA Model"
+formats_cmo3_note = "Cubism Editor model, supports up to Cubism 5.4."
+formats_moc3_note = "Cubism runtime distribution model, supports up to Cubism 5.4."
+formats_problem = "Found a problem with a format?  [Open an issue](issues) with a sample file."
+
+# ---- Screenshots ----
+screenshots_heading = "Screenshots"
+screenshots_lead = "Click on any image to enlarge it."
+screenshots_modelling_alt = "The Umamo modelling workspace with a puppet in the viewport."
+screenshots_modelling_caption = "Modelling workspace: Parameters on the left, outliner and mesh properties on the right, keyform sheet below."
+# The shorter caption under the enlarged image.
+screenshots_modelling_caption_short = "Modelling workspace: parameters, viewport, outliner and keyform sheet."
+screenshots_texture_alt = "The Umamo texture workspace with a puppet in the 2D viewport and textures in the UV viewports."
+screenshots_texture_caption = "Texture workspace: The UV Editor in object mode with an atlas page pinned."
+screenshots_close = "Close"
+
+# ---- Questions ----
+faq_heading = "Questions"
+faq_funding_question = "Can I support the Umamo project financially?"
+faq_funding_answer = "Umamo is completely open source and free, but if you would like to support the project you can [join the Patreon](patreon) or make a one-time [donation through Ko-fi](kofi). All received funds go directly to paying hosting bills, hardware for testing, and platform developer fees. Excess funds will be banked for the future or distributed to other open source projects working with the Umamo Project."
+faq_animation_question = "Does Umamo do animations yet?"
+faq_animation_answer = "Animation support is on the development roadmap for Summer 2027.  This is a long term stretch goal.  Getting the modelling, UV editor, and physics interface perfected first is the most important goal."
+faq_formats_question = "Umamo doesn't support a newer version of Cubism/Krita/Clip Studio Paint file formats yet.  Can you add support?"
+faq_formats_answer = "Yes, please [search if the issue has already been reported](issues) and if not, [open a new issue](new_issue) that describes the problem."
+faq_backups_question = "Umamo corrupted my project and I lost my work! HELP!"
+faq_backups_answer = "Currently Umamo is alpha level software available for testing.  Please make sure to **make regular backups** of your files.  In fact, make second copies of your files explicitly for playing around with.  Do not use the original copies."
+
+# ---- Support ----
+support_heading = "Support the project"
+support_text = "Umamo will always be free.  If it is useful to you, a recurring or one-time contribution pays for development costs and hardware."
+
+# ---- Footer ----
+footer_license = "Free software distributed under the [GNU GPL v3](license) license. Built with Kotlin Multiplatform and Compose.  Umamo's horse girl mascot character, Erica Tamamo, is All Rights Reserved."
+footer_releases = "Releases"
+footer_issues = "Issues"
+footer_changelog = "Changelog"
+footer_credits = "Credits"
+footer_site_source = "Site source"
+footer_disclaimer = "Umamo is an independent, community-developed project. It is **not affiliated with, authorized by, endorsed by, or sponsored by Live2D Inc.** (formerly Cybernoids Co., Ltd.) or any of its affiliates. \"Live2D®\" and \"Cubism\" are trademarks of Live2D Inc. in Japan and/or other countries; all other trademarks are the property of their respective owners. These marks are used here only nominatively, to describe file-format compatibility, and **no endorsement, affiliation, or sponsorship is implied.**"
+
+# ---- Page not found ----
+not_found_heading = "Page not found"
+not_found_text = "There is no page at this address."
+not_found_home = "Go to the home page"

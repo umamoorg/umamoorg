@@ -1,32 +1,28 @@
 {{ define "main" }}
+{{- $release := hugo.Data.release -}}
+{{- $links := partialCached "links.html" . }}
 <!-- =============================HERO============================= -->
 <header class="hero" id="top">
 	<div class="container text-center">
-		<img src="/assets/umamo-icon.png" class="pixel-icon mb-3" width="96" height="96" alt="Umamo mascot" />
-		<h1 class="display-4">Open-source 2D Puppet Modelling</h1>
+		<img src="/assets/umamo-icon.png" class="pixel-icon mb-3" width="96" height="96" alt="{{ T "mascot_alt" }}" />
+		<h1 class="display-4">{{ T "hero_heading" }}</h1>
 		<p class="lead mx-auto">
-			Umamo is a free, cross-platform modelling editor for 2D puppet animation with pen and touch support. It reads and writes Live2D Cubism <code>.cmo3</code> and <code>.moc3</code> files.  Currently in early development preview to gather user feedback.  <a href="https://discord.gg/TRAhW5Uc2t">Join our Discord</a> to participate!
+			{{ T "hero_lead" | markdownify }}
 		</p>
 		<div class="d-flex flex-wrap justify-content-center gap-2">
-			<span class="badge rounded-pill text-bg-secondary">Early Development</span>
-			<span class="badge rounded-pill text-bg-primary" data-release-badge hidden>
-				v<span data-release-version></span>
-			</span>
+			<span class="badge rounded-pill text-bg-secondary">{{ T "hero_badge_status" }}</span>
+			<span class="badge rounded-pill text-bg-primary">v{{ $release.version }}</span>
 			<span class="badge rounded-pill text-bg-secondary">GPL-3.0</span>
 		</div>
 		<div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
-			<a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2" href="https://github.com/umamoorg/umamo/releases/latest" data-download-primary>
-				<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
-				<span data-download-label>Download Umamo</span>
-			</a>
-			<a class="btn btn-outline-secondary btn-lg" href="https://github.com/umamoorg/umamo" rel="noopener">View on GitHub</a>
+			{{- partial "download-buttons.html" . }}
+			<a class="btn btn-outline-secondary btn-lg" href="{{ $links.repository }}" rel="noopener">{{ T "hero_github" }}</a>
 		</div>
-		<p class="small text-secondary mt-3 mb-1" data-download-hint>Windows, MacOS, and Linux · Free and Open Source</p>
-		<p class="small mb-0" data-download-alt hidden></p>
+		{{ partial "download-hints.html" (dict "default" (T "hero_hint") "class" "small text-secondary mt-3 mb-1" "altClass" "small mb-0") }}
 	</div>
 	<div class="container mt-5">
 		<div class="screenshot-frame">
-			<img src="/assets/umamo-screenshot.webp" width="1890" height="1273" fetchpriority="high" alt="The Umamo modelling workspace: A parameter panel on the left, a smiling 2D puppet with horse ears in the center viewport, an outliner and mesh properties on the right, and a keyform sheet along the bottom." />
+			<img src="/assets/umamo-screenshot.webp" width="1890" height="1273" fetchpriority="high" alt="{{ T "hero_screenshot_alt" }}" />
 		</div>
 	</div>
 </header>
@@ -36,43 +32,33 @@
 	<div class="container">
 		<div class="row gy-5 gx-4 align-items-start">
 			<div class="col-lg-5">
-				<h2 class="h1">Download</h2>
+				<h2 class="h1">{{ T "download_heading" }}</h2>
 				<p>
-					The current build is <strong>Umamo <span data-release-version>(see releases)</span></strong>, published <time data-release-date>on GitHub</time>.
+					{{ T "download_current" (dict "version" $release.version "date" (time.Format ":date_long" $release.date)) | markdownify }}
 				</p>
 				<div class="d-flex flex-wrap gap-2">
-					<a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2" href="https://github.com/umamoorg/umamo/releases/latest" data-download-primary>
-						<svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
-						<span data-download-label>Download Umamo</span>
-					</a>
+					{{- partial "download-buttons.html" . }}
 				</div>
-				<p class="small text-secondary mt-2 mb-1" data-download-hint>Pick your platform from the table.</p>
-				<p class="small" data-download-alt hidden></p>
-				<noscript>
-					<p class="small">
-						JavaScript is off, so the download table is not filled in. All builds are on the <a href="https://github.com/umamoorg/umamo/releases/latest">GitHub releases page</a>.
-					</p>
-				</noscript>
+				{{ partial "download-hints.html" (dict "default" (T "download_hint") "class" "small text-secondary mt-2 mb-1" "altClass" "small") }}
 				<div class="alert alert-primary small mt-3 mb-0" role="note">
-					<strong>Build Signing:</strong>
-					Windows builds are not signed yet so the Windows' SmartScreen will warn on attempting to install or run them.  Follow the Windows notes below on how to get around it.
+					{{ T "download_signing" | markdownify }}
 				</div>
 			</div>
 
 			<div class="col-lg-7">
-				<h3 class="h5" id="all-downloads">All platforms</h3>
+				<h3 class="h5" id="all-downloads">{{ T "download_all" }}</h3>
 				<div class="table-responsive">
 					<table class="table align-middle download-table mb-2">
 						<thead>
 							<tr>
-								<th scope="col">Platform</th>
+								<th scope="col">{{ T "download_table_platform" }}</th>
 								<th scope="col">
-									Installer
-									<small class="d-none d-sm-block">Recommended</small>
+									{{ T "download_table_installer" }}
+									<small class="d-none d-sm-block">{{ T "download_table_installer_note" }}</small>
 								</th>
 								<th scope="col">
-									Portable
-									<small class="d-none d-sm-block">Unpack and run</small>
+									{{ T "download_table_portable" }}
+									<small class="d-none d-sm-block">{{ T "download_table_portable_note" }}</small>
 								</th>
 								<th scope="col">
 									Java 21+
@@ -80,28 +66,44 @@
 								</th>
 							</tr>
 						</thead>
-						<tbody data-download-table>
+						<tbody>
+							{{- range $target := $release.targets }}
 							<tr>
-								<td colspan="4">
-									See the
-									<a href="https://github.com/umamoorg/umamo/releases/latest">GitHub releases page</a>
-									for every build.
+								<th scope="row" class="fw-normal">{{ .label }}</th>
+								<td>
+									{{- with .installers }}
+									<div class="d-flex flex-wrap gap-1">
+										{{- range . }}
+										{{ template "file-button" (dict "target" $target.id "ext" . "style" "btn-primary") }}
+										{{- end }}
+									</div>
+									{{- else }}
+									<span class="text-secondary" title="{{ T "download_table_no_installer" }}">—</span>
+									{{- end }}
 								</td>
+								<td>
+									{{- with .portable }}
+									{{ template "file-button" (dict "target" $target.id "ext" . "style" "btn-outline-primary") }}
+									{{- else }}
+									<span class="text-secondary" title="{{ T "download_table_no_portable" }}">—</span>
+									{{- end }}
+								</td>
+								<td>{{ template "file-button" (dict "target" .id "ext" "jar" "style" "btn-outline-primary") }}</td>
 							</tr>
+							{{- end }}
 						</tbody>
 					</table>
 				</div>
 				<p class="small text-secondary">
-					Verify your download against
-					<a href="https://github.com/umamoorg/umamo/releases/latest" data-checksums-link>SHA256SUMS.txt</a>(<a href="https://github.com/umamoorg/umamo/releases/latest" data-checksums-sig-link>signature</a>, <a href="/keys/umamo-signing-key.asc">release key</a>) · <a href="https://github.com/umamoorg/umamo/releases/latest" data-release-link>Release notes</a> · <a href="https://github.com/umamoorg/umamo/releases">All releases</a> · <a href="https://github.com/umamoorg/umamo">Source code</a>
+					{{ T "download_verify" | markdownify }} · <a href="{{ $links.release_notes }}">{{ T "download_release_notes" }}</a> · <a href="{{ $links.releases }}">{{ T "download_all_releases" }}</a> · <a href="{{ $links.repository }}">{{ T "download_source_code" }}</a>
 				</p>
 				<p class="small text-secondary mb-0">
-					Installers and portable builds bundle their own Java runtime.  The <code>.jar</code> builds need <a href="https://adoptium.net/" rel="noopener">Java 21 or newer</a> and run anywhere Java does.  Intel Macs use the <code>.jar</code> for now.
+					{{ T "download_java" | markdownify }}
 				</p>
 			</div>
 		</div>
 
-		<h3 class="h5 mt-5 mb-3">Installing</h3>
+		<h3 class="h5 mt-5 mb-3">{{ T "install_heading" }}</h3>
 		<ul class="nav nav-tabs" id="install-tabs" role="tablist">
 			<li class="nav-item" role="presentation">
 				<button class="nav-link active" id="tab-windows" data-bs-toggle="tab" data-bs-target="#pane-windows" type="button" role="tab" aria-controls="pane-windows" aria-selected="true">Windows</button>
@@ -116,78 +118,75 @@
 		<div class="tab-content border border-top-0 rounded-bottom p-3 p-md-4 bg-body-tertiary">
 			<div class="tab-pane fade show active" id="pane-windows" role="tabpanel" aria-labelledby="tab-windows" tabindex="0">
 				<ol class="mb-0">
-					<li>Download the <code>.msi</code> installer and run it.  The installer installs for your local user only and will exit without confirmation after it is finished.</li>
+					<li>{{ T "install_windows_download" | markdownify }}</li>
 					<li>
-						SmartScreen will say “Windows protected your PC”. Choose
-						<strong>More info</strong>, then <strong>Run anyway</strong>.
+						{{ T "install_windows_smartscreen" | markdownify }}
 					</li>
 				</ol>
-				<p class="small text-secondary mt-3 mb-0">Rather not install? Download the <code>.zip</code> instead, extract it anywhere you like, and run <code>Umamo.exe</code> from the extracted folder.  SmartScreen will warn about it the same way.</p>
+				<p class="small text-secondary mt-3 mb-0">{{ T "install_windows_portable" | markdownify }}</p>
 			</div>
 			<div class="tab-pane fade" id="pane-macos" role="tabpanel" aria-labelledby="tab-macos" tabindex="0">
 				<h4 class="h6">Apple Silicon</h4>
 				<ol>
-					<li>Download the <code>.dmg</code>, open it, and drag Umamo into Applications.</li>
-					<li>Start Umamo from Applications.</li>
+					<li>{{ T "install_macos_arm_download" | markdownify }}</li>
+					<li>{{ T "install_macos_arm_start" }}</li>
 				</ol>
 				<h4 class="h6 mt-4">Intel</h4>
 				<ol class="mb-0">
 					<li>
-						Install
-						<a href="https://adoptium.net/" rel="noopener">Java 21 or newer</a>
-						if you don't have it.
+						{{ T "install_macos_intel_java" | markdownify }}
 					</li>
 					<li>
-						Download the Intel <code>.jar</code> and double-click it, or run it from Terminal:
-						<pre class="cmd"><code>java -XX:MaxRAMPercentage=50 -jar umamo-macos-x64-<span data-release-version>&lt;version&gt;</span>.jar</code></pre>
+						{{ T "install_macos_intel_run" | markdownify }}
+						<pre class="cmd"><code>java -XX:MaxRAMPercentage=50 -jar umamo-macos-x64-{{ $release.version }}.jar</code></pre>
 					</li>
 				</ol>
 			</div>
 			<div class="tab-pane fade" id="pane-linux" role="tabpanel" aria-labelledby="tab-linux" tabindex="0">
 				<h4 class="h6">Debian 12+, Ubuntu 22.04+, Linux Mint 21+</h4>
-				<p class="mb-0">Download the <code>.deb</code> for your architecture and install it:</p>
-				<pre class="cmd"><code>sudo apt install ./umamo-linux-x64-<span data-release-version>&lt;version&gt;</span>.deb</code></pre>
+				<p class="mb-0">{{ T "install_linux_deb" | markdownify }}</p>
+				<pre class="cmd"><code>sudo apt install ./umamo-linux-x64-{{ $release.version }}.deb</code></pre>
 
-				<h4 class="h6 mt-4">Fedora and other RPM distributions</h4>
-				<p class="mb-0">The <code>.rpm</code> is signed. Import the Umamo release key once, then install it with signature checking turned on:</p>
+				<h4 class="h6 mt-4">{{ T "install_linux_rpm_heading" }}</h4>
+				<p class="mb-0">{{ T "install_linux_rpm" | markdownify }}</p>
 				<pre class="cmd"><code>sudo rpm --import https://umamo.org/keys/umamo-signing-key.asc
-sudo dnf install --setopt=localpkg_gpgcheck=1 ./umamo-linux-x64-<span data-release-version>&lt;version&gt;</span>.rpm</code></pre>
-				<p class="small text-secondary mt-2">Release key fingerprint: <code>6775 4C0D C587 4327 0D57 4066 F549 9AE5 C80A 0F1C</code></p>
+sudo dnf install --setopt=localpkg_gpgcheck=1 ./umamo-linux-x64-{{ $release.version }}.rpm</code></pre>
+				<p class="small text-secondary mt-2">{{ T "install_linux_fingerprint" }} <code>6775 4C0D C587 4327 0D57 4066 F549 9AE5 C80A 0F1C</code></p>
 
-				<h4 class="h6 mt-4">Any other distribution</h4>
-				<p class="mb-0">Unpack the <code>.tar.gz</code> and run the launcher:</p>
-				<pre class="cmd"><code>tar xzf umamo-linux-x64-<span data-release-version>&lt;version&gt;</span>.tar.gz
+				<h4 class="h6 mt-4">{{ T "install_linux_other_heading" }}</h4>
+				<p class="mb-0">{{ T "install_linux_other" | markdownify }}</p>
+				<pre class="cmd"><code>tar xzf umamo-linux-x64-{{ $release.version }}.tar.gz
 umamo/bin/umamo</code></pre>
-				<p class="mt-2">That's it.  Linux doesn't restrict you from running any application that you wish to run on your computer.</p>
+				<p class="mt-2">{{ T "install_linux_other_note" }}</p>
 			</div>
 		</div>
 
-		<h3 class="h5 mt-5 mb-3">System Requirements</h3>
+		<h3 class="h5 mt-5 mb-3">{{ T "requirements_heading" }}</h3>
 		<div class="table-responsive">
 			<table class="table table-sm align-middle mb-0">
 				<thead>
 					<tr>
 						<th scope="col"></th>
-						<th scope="col">Minimum</th>
-						<th scope="col">Recommended</th>
-						<th scope="col">Notes</th>
+						<th scope="col">{{ T "requirements_minimum" }}</th>
+						<th scope="col">{{ T "requirements_recommended" }}</th>
+						<th scope="col">{{ T "requirements_notes" }}</th>
 					</tr>
 				</thead>
 				<tbody>
 					<tr>
-						<th scope="row" class="fw-normal">Memory</th>
+						<th scope="row" class="fw-normal">{{ T "requirements_memory" }}</th>
 						<td>16 GB</td>
 						<td>32 GB+</td>
-						<td class="text-secondary">8 GB has been tested, but requires raising the Java heap space setting. Heavy models with many layers and texture atlases may run out of memory on systems below 16GB.</td>
+						<td class="text-secondary">{{ T "requirements_memory_note" }}</td>
 					</tr>
 					<tr>
-						<th scope="row" class="fw-normal">CPU</th>
-						<td>4 cores</td>
+						<th scope="row" class="fw-normal">{{ T "requirements_cpu" }}</th>
+						<td>{{ T "requirements_cpu_minimum" }}</td>
 						<td>-</td>
-						<td class="text-secondary">A 2014 Macbook Pro with an Intel i7 4th Gen, with performance mode turned on, had barely acceptable performance. If your system is newer than this you will probably be fine.</td>
+						<td class="text-secondary">{{ T "requirements_cpu_note" }}</td>
 					</tr>
 					<tr>
-						<th scope="row" class="fw-normal">Operating system</th>
+						<th scope="row" class="fw-normal">{{ T "requirements_os" }}</th>
 						<td>
 							Windows 10/11
 							<br />
@@ -206,7 +205,7 @@ umamo/bin/umamo</code></pre>
 							<br />
 							Ubuntu 26
 						</td>
-						<td class="text-secondary">Tested platforms. For older operating systems, you may need to use the JAR based distribution.</td>
+						<td class="text-secondary">{{ T "requirements_os_note" }}</td>
 					</tr>
 				</tbody>
 			</table>
@@ -217,105 +216,68 @@ umamo/bin/umamo</code></pre>
 <!-- =============================FEATURES============================= -->
 <section id="features" class="py-5 border-top">
 	<div class="container">
-		<h2 class="h1">Built for 2D Puppet Work</h2>
-		<p class="lead text-secondary mb-5" style="max-width: 44rem">One shared codebase, a modern UI, and works with your existing CMO3 and MOC3 puppets.</p>
+		<h2 class="h1">{{ T "features_heading" }}</h2>
+		<p class="lead text-secondary mb-5" style="max-width: 44rem">{{ T "features_lead" }}</p>
 
 		<div class="row g-4 mb-5">
+			{{- range slice (slice "monitor" "platforms") (slice "pen" "pen") (slice "repeat" "cubism") (slice "package" "moc3") (slice "layers" "artwork") (slice "layout" "ui") }}
+			{{- $icon := index . 0 }}
+			{{- $name := index . 1 }}
 			<div class="col-md-6 col-lg-4">
 				<div class="feature-icon mb-3">
-					<svg class="icon" aria-hidden="true"><use href="#i-monitor" /></svg>
+					<svg class="icon" aria-hidden="true"><use href="#i-{{ $icon }}" /></svg>
 				</div>
-				<h3 class="h5">Runs on any OS</h3>
-				<p class="text-secondary mb-0">Windows, MacOS and Linux today, on x64 and arm64.  Android and iPadOS are on the development roadmap.</p>
+				<h3 class="h5">{{ T (printf "features_%s_heading" $name) }}</h3>
+				<p class="text-secondary mb-0">{{ T (printf "features_%s_text" $name) | markdownify }}</p>
 			</div>
-			<div class="col-md-6 col-lg-4">
-				<div class="feature-icon mb-3">
-					<svg class="icon" aria-hidden="true"><use href="#i-pen" /></svg>
-				</div>
-				<h3 class="h5">Pen Displays and Tablets</h3>
-				<p class="text-secondary mb-0">Made with pen displays in mind by building the interface around pen input.</p>
-			</div>
-			<div class="col-md-6 col-lg-4">
-				<div class="feature-icon mb-3">
-					<svg class="icon" aria-hidden="true"><use href="#i-repeat" /></svg>
-				</div>
-				<h3 class="h5">Cubism Editor Interoperability</h3>
-				<p class="text-secondary mb-0">
-					Opens and saves	<code>.cmo3</code> projects byte-compatible with the official editor.  Tested with Cubism Editor 4.2 to 5.4.
-				</p>
-			</div>
-			<div class="col-md-6 col-lg-4">
-				<div class="feature-icon mb-3">
-					<svg class="icon" aria-hidden="true"><use href="#i-package" /></svg>
-				</div>
-				<h3 class="h5">MOC3 In and Out</h3>
-				<p class="text-secondary mb-0">
-					Import and export runtime distribution <code>.moc3</code> along with their sidecars.
-				</p>
-			</div>
-			<div class="col-md-6 col-lg-4">
-				<div class="feature-icon mb-3">
-					<svg class="icon" aria-hidden="true"><use href="#i-layers" /></svg>
-				</div>
-				<h3 class="h5">Industry Standard Artwork Format Support</h3>
-				<p class="text-secondary mb-0">
-					Bring layered files straight from Krita(<code>.kra</code>), Photoshop(<code>.psd</code>), and Clip Studio Paint(<code>.clip</code>).
-				</p>
-			</div>
-			<div class="col-md-6 col-lg-4">
-				<div class="feature-icon mb-3">
-					<svg class="icon" aria-hidden="true"><use href="#i-layout" /></svg>
-				</div>
-				<h3 class="h5">A modern, resolution-independent UI</h3>
-				<p class="text-secondary mb-0">Built with Kotlin and Compose Multiplatform, with a command palette, pie menus, and high resolution display support.</p>
-			</div>
+			{{- end }}
 		</div>
 
-		<h3 class="h5 mb-3">File formats</h3>
+		<h3 class="h5 mb-3">{{ T "formats_heading" }}</h3>
 		<div class="table-responsive">
 			<table class="table table-sm align-middle mb-2" style="max-width: 44rem">
 				<thead>
 					<tr>
-						<th scope="col">Format</th>
-						<th scope="col">Read</th>
-						<th scope="col">Write</th>
-						<th scope="col">Notes</th>
+						<th scope="col">{{ T "formats_format" }}</th>
+						<th scope="col">{{ T "formats_read" }}</th>
+						<th scope="col">{{ T "formats_write" }}</th>
+						<th scope="col">{{ T "formats_notes" }}</th>
 					</tr>
 				</thead>
 				<tbody>
 					<tr>
 						<th scope="row" class="fw-normal"><code>.uma</code></th>
-						<td>Yes</td>
-						<td>Yes</td>
-						<td class="text-secondary">Native UMA Model</td>
+						<td>{{ T "formats_yes" }}</td>
+						<td>{{ T "formats_yes" }}</td>
+						<td class="text-secondary">{{ T "formats_uma_note" }}</td>
 					</tr>
 					<tr>
 						<th scope="row" class="fw-normal"><code>.cmo3</code></th>
-						<td>Yes</td>
-						<td>Yes</td>
-						<td class="text-secondary">Cubism Editor model, supports up to Cubism 5.4.</td>
+						<td>{{ T "formats_yes" }}</td>
+						<td>{{ T "formats_yes" }}</td>
+						<td class="text-secondary">{{ T "formats_cmo3_note" }}</td>
 					</tr>
 					<tr>
 						<th scope="row" class="fw-normal"><code>.moc3</code></th>
-						<td>Yes</td>
-						<td>Yes</td>
-						<td class="text-secondary">Cubism runtime distribution model, supports up to Cubism 5.4.</td>
+						<td>{{ T "formats_yes" }}</td>
+						<td>{{ T "formats_yes" }}</td>
+						<td class="text-secondary">{{ T "formats_moc3_note" }}</td>
 					</tr>
 					<tr>
 						<th scope="row" class="fw-normal"><code>.kra</code></th>
-						<td>Yes</td>
+						<td>{{ T "formats_yes" }}</td>
 						<td>—</td>
 						<td class="text-secondary">Krita</td>
 					</tr>
 					<tr>
 						<th scope="row" class="fw-normal"><code>.psd</code></th>
-						<td>Yes</td>
+						<td>{{ T "formats_yes" }}</td>
 						<td>—</td>
 						<td class="text-secondary">Photoshop</td>
 					</tr>
 					<tr>
 						<th scope="row" class="fw-normal"><code>.clip</code></th>
-						<td>Partial</td>
+						<td>{{ T "formats_partial" }}</td>
 						<td>—</td>
 						<td class="text-secondary">Clip Studio Paint</td>
 					</tr>
@@ -323,7 +285,7 @@ umamo/bin/umamo</code></pre>
 			</table>
 		</div>
 		<p class="small text-secondary mb-0">
-			Found a problem with a format?  <a href="https://github.com/umamoorg/umamo/issues">Open an issue</a> with a sample file.
+			{{ T "formats_problem" | markdownify }}
 		</p>
 	</div>
 </section>
@@ -331,25 +293,25 @@ umamo/bin/umamo</code></pre>
 <!-- =============================SCREENSHOTS============================= -->
 <section id="screenshots" class="py-5 border-top">
 	<div class="container">
-		<h2 class="h1">Screenshots</h2>
-		<p class="lead text-secondary mb-4">Click on any image to enlarge it.</p>
+		<h2 class="h1">{{ T "screenshots_heading" }}</h2>
+		<p class="lead text-secondary mb-4">{{ T "screenshots_lead" }}</p>
 
 		<div class="row g-4 gallery">
 			<div class="col-md-6">
 				<figure>
-					<button type="button" class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightbox" data-src="/assets/umamo-screenshot.webp" data-alt="The Umamo modelling workspace with a puppet in the viewport." data-caption="Modelling workspace: parameters, viewport, outliner and keyform sheet.">
-						<img src="/assets/umamo-screenshot.webp" width="1890" height="1273" loading="lazy" alt="The Umamo modelling workspace with a puppet in the viewport." />
+					<button type="button" class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightbox" data-src="/assets/umamo-screenshot.webp" data-alt="{{ T "screenshots_modelling_alt" }}" data-caption="{{ T "screenshots_modelling_caption_short" }}">
+						<img src="/assets/umamo-screenshot.webp" width="1890" height="1273" loading="lazy" alt="{{ T "screenshots_modelling_alt" }}" />
 					</button>
-					<figcaption class="small text-secondary mt-2">Modelling workspace: Parameters on the left, outliner and mesh properties on the right, keyform sheet below.</figcaption>
+					<figcaption class="small text-secondary mt-2">{{ T "screenshots_modelling_caption" }}</figcaption>
 				</figure>
 			</div>
 
 			<div class="col-md-6">
 				<figure>
-					<button type="button" class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightbox" data-src="/assets/umamo-screenshot-uv.webp" data-alt="Placeholder for the Texture workspace screenshot." data-caption="Texture workspace: The UV Editor in object mode with an atlas page pinned.">
-						<img src="/assets/umamo-screenshot-uv.webp" width="1890" height="1273" loading="lazy" alt="The Umamo texture workspace with a puppet in the 2D viewport and textures in the UV viewports." />
+					<button type="button" class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightbox" data-src="/assets/umamo-screenshot-uv.webp" data-alt="{{ T "screenshots_texture_alt" }}" data-caption="{{ T "screenshots_texture_caption" }}">
+						<img src="/assets/umamo-screenshot-uv.webp" width="1890" height="1273" loading="lazy" alt="{{ T "screenshots_texture_alt" }}" />
 					</button>
-					<figcaption class="small text-secondary mt-2">Texture workspace: The UV Editor in object mode with an atlas page pinned.</figcaption>
+					<figcaption class="small text-secondary mt-2">{{ T "screenshots_texture_caption" }}</figcaption>
 				</figure>
 			</div>
 		</div>
@@ -359,46 +321,20 @@ umamo/bin/umamo</code></pre>
 <!-- =============================FAQ============================= -->
 <section id="faq" class="py-5 border-top">
 	<div class="container">
-		<h2 class="h1 mb-4">Questions</h2>
+		<h2 class="h1 mb-4">{{ T "faq_heading" }}</h2>
 		<div class="accordion" id="faq-accordion" style="max-width: 52rem">
+			{{- range $i, $name := slice "funding" "animation" "formats" "backups" }}
+			{{- $id := printf "faq-%d" (add $i 1) }}
+			{{- $open := eq $i 0 }}
 			<div class="accordion-item">
 				<h3 class="accordion-header">
-					<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-1" aria-expanded="true" aria-controls="faq-1">Can I support the Umamo project financially?</button>
+					<button class="accordion-button{{ if not $open }} collapsed{{ end }}" type="button" data-bs-toggle="collapse" data-bs-target="#{{ $id }}" aria-expanded="{{ $open }}" aria-controls="{{ $id }}">{{ T (printf "faq_%s_question" $name) }}</button>
 				</h3>
-				<div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#faq-accordion">
-					<div class="accordion-body">
-						Umamo is completely open source and free, but if you would like to support the project you can <a href="https://patreon.com/Azxiana" rel="noopener">join the Patreon</a> or make a one-time <a href="https://ko-fi.com/azxiana" rel="noopener">donation through Ko-fi</a>. All received funds go directly to paying hosting bills, hardware for testing, and platform developer fees. Excess funds will be banked for the future or distributed to other open source projects working with the Umamo Project.
-					</div>
+				<div id="{{ $id }}" class="accordion-collapse collapse{{ if $open }} show{{ end }}" data-bs-parent="#faq-accordion">
+					<div class="accordion-body">{{ T (printf "faq_%s_answer" $name) | markdownify }}</div>
 				</div>
 			</div>
-			<div class="accordion-item">
-				<h3 class="accordion-header">
-					<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-2" aria-expanded="false" aria-controls="faq-2">Does Umamo do animations yet?</button>
-				</h3>
-				<div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#faq-accordion">
-					<div class="accordion-body">Animation support is on the development roadmap for Summer 2027.  This is a long term stretch goal.  Getting the modelling, UV editor, and physics interface perfected first is the most important goal.</div>
-				</div>
-			</div>
-			<div class="accordion-item">
-				<h3 class="accordion-header">
-					<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-3" aria-expanded="false" aria-controls="faq-3">Umamo doesn't support a newer version of Cubism/Krita/Clip Studio Paint file formats yet.  Can you add support?</button>
-				</h3>
-				<div id="faq-3" class="accordion-collapse collapse" data-bs-parent="#faq-accordion">
-					<div class="accordion-body">
-						Yes, please <a href="https://github.com/umamoorg/umamo/issues">search if the issue has already been reported</a> and if not, <a href="https://github.com/umamoorg/umamo/issues/new">open a new issue</a> that describes the problem.
-					</div>
-				</div>
-			</div>
-			<div class="accordion-item">
-				<h3 class="accordion-header">
-					<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-4" aria-expanded="false" aria-controls="faq-4">Umamo corrupted my project and I lost my work! HELP!</button>
-				</h3>
-				<div id="faq-4" class="accordion-collapse collapse" data-bs-parent="#faq-accordion">
-					<div class="accordion-body">
-						Currently Umamo is alpha level software available for testing.  Please make sure to <strong>make regular backups</strong> of your files.  In fact, make second copies of your files explicitly for playing around with.  Do not use the original copies.
-					</div>
-				</div>
-			</div>
+			{{- end }}
 		</div>
 	</div>
 </section>
@@ -408,15 +344,15 @@ umamo/bin/umamo</code></pre>
 	<div class="container">
 		<div class="row align-items-center g-4">
 			<div class="col-lg-8">
-				<h2 class="h1">Support the project</h2>
-				<p class="mb-0 text-secondary">Umamo will always be free.  If it is useful to you, a recurring or one-time contribution pays for development costs and hardware.</p>
+				<h2 class="h1">{{ T "support_heading" }}</h2>
+				<p class="mb-0 text-secondary">{{ T "support_text" }}</p>
 			</div>
 			<div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
-				<a class="btn btn-primary d-inline-flex align-items-center gap-2" href="https://patreon.com/Azxiana" rel="noopener">
+				<a class="btn btn-primary d-inline-flex align-items-center gap-2" href="{{ $links.patreon }}" rel="noopener">
 					<svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg>
 					Patreon
 				</a>
-				<a class="btn btn-outline-primary d-inline-flex align-items-center gap-2" href="https://ko-fi.com/azxiana" rel="noopener">
+				<a class="btn btn-outline-primary d-inline-flex align-items-center gap-2" href="{{ $links.kofi }}" rel="noopener">
 					<svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg>
 					Ko-fi
 				</a>
@@ -436,7 +372,7 @@ umamo/bin/umamo</code></pre>
 			</div>
 			<div class="modal-footer justify-content-between border-0 py-2">
 				<p class="mb-0 small text-secondary" id="lightbox-caption" data-lightbox-caption></p>
-				<button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+				<button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">{{ T "screenshots_close" }}</button>
 			</div>
 		</div>
 	</div>
@@ -444,5 +380,11 @@ umamo/bin/umamo</code></pre>
 {{ end }}
 
 {{ define "scripts" }}
-<script src="/js/site.js"></script>
+{{- $script := resources.Get "js/site.js" | fingerprint }}
+<script src="{{ $script.RelPermalink }}"></script>
 {{ end }}
+
+{{- define "file-button" }}
+{{- $url := partial "download-url.html" (dict "target" .target "ext" .ext) -}}
+<a class="btn btn-sm {{ .style }}" href="{{ $url }}" title="{{ path.Base $url }}">.{{ .ext }}</a>
+{{- end }}

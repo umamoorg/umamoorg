@@ -1,0 +1,21 @@
+# Every address the text in i18n/ can link to, by name.  Links that depend on
+# the release (release_notes, checksums, checksums_signature, intel_mac_jar)
+# are added in layouts/_partials/links.html.
+
+repository = "https://github.com/umamoorg/umamo"
+releases = "https://github.com/umamoorg/umamo/releases"
+latest_release = "https://github.com/umamoorg/umamo/releases/latest"
+issues = "https://github.com/umamoorg/umamo/issues"
+new_issue = "https://github.com/umamoorg/umamo/issues/new"
+license = "https://github.com/umamoorg/umamo/blob/master/LICENSE"
+changelog = "https://github.com/umamoorg/umamo/blob/master/CHANGELOG.md"
+credits = "https://github.com/umamoorg/umamo/blob/master/CREDITS.md"
+site_source = "https://github.com/umamoorg/umamoorg"
+
+discord = "https://discord.gg/TRAhW5Uc2t"
+patreon = "https://patreon.com/Azxiana"
+kofi = "https://ko-fi.com/azxiana"
+java = "https://adoptium.net/"
+
+signing_key = "/keys/umamo-signing-key.asc"
+all_downloads = "#all-downloads"

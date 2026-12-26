@@ -1,40 +1,54 @@
 {{- /* On the landing page the section links stay on the page.  Everywhere else they lead back to it. */ -}}
 {{- $home := relLangURL "/" -}}
+{{- $links := partialCached "links.html" . -}}
 {{- $anchor := cond .IsHome "" $home -}}
-<nav class="navbar navbar-expand-md sticky-top border-bottom bg-body">
+<nav class="navbar navbar-expand-xl sticky-top border-bottom bg-body">
 	<div class="container">
 		<a class="navbar-brand d-flex align-items-center gap-2" href="{{ if .IsHome }}#top{{ else }}{{ $home }}{{ end }}">
 			<img src="/assets/umamo-icon.png" class="pixel-icon" width="28" height="28" alt="" />
 			<span class="fw-semibold">Umamo</span>
 		</a>
-		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
+		<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav" aria-controls="site-nav" aria-expanded="false" aria-label="{{ T "nav_toggle" }}">
 			<span class="navbar-toggler-icon"></span>
 		</button>
 		<div class="collapse navbar-collapse" id="site-nav">
-			<ul class="navbar-nav me-auto mb-2 mb-md-0">
-				<li class="nav-item"><a class="nav-link" href="{{ $anchor }}#download">Download</a></li>
-				<li class="nav-item"><a class="nav-link" href="{{ $anchor }}#features">Features</a></li>
-				<li class="nav-item"><a class="nav-link" href="{{ $anchor }}#screenshots">Screenshots</a></li>
-				<li class="nav-item"><a class="nav-link" href="{{ $anchor }}#faq">FAQ</a></li>
-				<li class="nav-item"><a class="nav-link" href="{{ $anchor }}#support">Support</a></li>
-				<li class="nav-item"><a class="nav-link" href="/pledge.html">Pledge</a></li>
-				<li class="nav-item d-flex align-items-center ms-md-2">
-					<a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1" href="https://discord.gg/TRAhW5Uc2t" rel="noopener">
+			<ul class="navbar-nav me-auto mb-2 mb-xl-0 text-nowrap">
+				<li class="nav-item"><a class="nav-link" href="{{ $anchor }}#download">{{ T "nav_download" }}</a></li>
+				<li class="nav-item"><a class="nav-link" href="{{ $anchor }}#features">{{ T "nav_features" }}</a></li>
+				<li class="nav-item"><a class="nav-link" href="{{ $anchor }}#screenshots">{{ T "nav_screenshots" }}</a></li>
+				<li class="nav-item"><a class="nav-link" href="{{ $anchor }}#faq">{{ T "nav_faq" }}</a></li>
+				<li class="nav-item"><a class="nav-link" href="{{ $anchor }}#support">{{ T "nav_support" }}</a></li>
+				<li class="nav-item"><a class="nav-link" href="/pledge.html">{{ T "nav_pledge" }}</a></li>
+				<li class="nav-item d-flex align-items-center ms-xl-2">
+					<a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1" href="{{ $links.discord }}" rel="noopener">
 						<svg class="icon" aria-hidden="true"><use href="#i-discord" /></svg>
 						Discord
 					</a>
 				</li>
 			</ul>
 			<div class="d-flex flex-wrap gap-2">
-				<a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1" href="https://patreon.com/Azxiana" rel="noopener">
+				{{- with partial "languages.html" . }}
+				<div class="dropdown">
+					<button class="btn btn-outline-secondary btn-sm dropdown-toggle d-inline-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ T "nav_language" }}">
+						<svg class="icon" aria-hidden="true"><use href="#i-globe" /></svg>
+						{{ site.Language.Label }}
+					</button>
+					<ul class="dropdown-menu dropdown-menu-xl-end">
+						{{- range . }}
+						<li><a class="dropdown-item{{ if .current }} active{{ end }}" href="{{ .url }}" lang="{{ .locale }}" hreflang="{{ .locale }}"{{ if .current }} aria-current="true"{{ end }}>{{ .label }}</a></li>
+						{{- end }}
+					</ul>
+				</div>
+				{{- end }}
+				<a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1" href="{{ $links.patreon }}" rel="noopener">
 					<svg class="icon" aria-hidden="true"><use href="#i-patreon" /></svg>
 					Patreon
 				</a>
-				<a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1" href="https://ko-fi.com/azxiana" rel="noopener">
+				<a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1" href="{{ $links.kofi }}" rel="noopener">
 					<svg class="icon" aria-hidden="true"><use href="#i-kofi" /></svg>
 					Ko-fi
 				</a>
-				<a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1" href="https://github.com/umamoorg/umamo" rel="noopener">
+				<a class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1" href="{{ $links.repository }}" rel="noopener">
 					GitHub
 					<svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
 				</a>

@@ -1,0 +1,43 @@
+# VERSION BUMP: Change version, tag, and date below.  Every download link, the
+# version badge, and the release date on the page come from this file.  Asset
+# names must follow the published pattern.
+#
+#     umamo-<target>-<version>.<ext>
+#
+# As published on https://github.com/umamoorg/umamo/releases .  If a release
+# adds or drops a build target, edit the targets as well.
+
+version = "0.6.0"    # As it appears in the asset file names.
+tag = "v0.6.0"       # Git tag of the GitHub release.
+date = 2026-12-03    # Date the release was published.
+
+# Every target also has a .jar.  Leave out installers or portable when a target has none.
+# The ids are matched to the visitor's system in src/js/site.js.
+
+[[targets]]
+id = "windows-x64"
+label = "Windows (x64)"
+installers = ["msi"]
+portable = "zip"
+
+[[targets]]
+id = "macos-arm64"
+label = "MacOS (Apple Silicon)"
+installers = ["dmg"]
+portable = "zip"
+
+[[targets]]
+id = "macos-x64"
+label = "MacOS (Intel)"
+
+[[targets]]
+id = "linux-x64"
+label = "Linux (x64)"
+installers = ["deb", "rpm"]
+portable = "tar.gz"
+
+[[targets]]
+id = "linux-arm64"
+label = "Linux (arm64)"
+installers = ["deb", "rpm"]
+portable = "tar.gz"

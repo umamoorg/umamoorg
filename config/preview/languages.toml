@@ -1,0 +1,20 @@
+# "hugo server --environment preview" also shows the languages that are not
+# published yet.  This adds to the languages in hugo.toml.
+
+[ja]
+disabled = false
+
+[ko]
+disabled = false
+
+[fr]
+disabled = false
+
+[zh-cn]
+disabled = false
+
+[zh-tw]
+disabled = false
+
+[id]
+disabled = false

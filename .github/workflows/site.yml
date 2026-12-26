@@ -1,0 +1,103 @@
+# Builds the site and publishes it to the deploy branch.  The web server has
+# that branch checked out and serves its public/ folder, so "git pull" on the
+# server updates https://www.umamo.org/.
+#
+# Every pull request builds every language, including the ones that are not
+# published yet, so a mistake in a translation is caught before it is merged.
+# Only a push to master, or a manual run on master, deploys.  A build that
+# fails never deploys.
+name: Site
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Cancel a superseded pull request build, but let a deployment finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # To change the version, copy the new checksum from the release's checksums.txt.
+  HUGO_VERSION: "0.173.1"
+  HUGO_SHA256: "0cc7262712d5e0da6a391c2d50d5aad54c49a7a42cb5e26c34a0ff7621eb3ab7"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Hugo
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/hugo.tar.gz" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          echo "$HUGO_SHA256  $RUNNER_TEMP/hugo.tar.gz" | sha256sum --check
+          mkdir "$RUNNER_TEMP/hugo"
+          tar -xzf "$RUNNER_TEMP/hugo.tar.gz" -C "$RUNNER_TEMP/hugo" hugo
+          echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
+
+      # Stops on an unknown link, an image, HTML, or broken {{ }} in a translation.
+      - name: Check every language
+        run: hugo build --environment preview --panicOnWarning --destination "$RUNNER_TEMP/every-language"
+
+      # Text a language lacks shows in English, so it is only listed here.
+      - name: List missing translations
+        run: hugo build --environment preview --printI18nWarnings --destination "$RUNNER_TEMP/every-language"
+
+      - name: Build the site
+        run: hugo build --panicOnWarning
+
+      - name: Keep the site for the deploy job
+        if: github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: public
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Download the site
+        uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: ${{ runner.temp }}/site
+
+      # The branch holds nothing but public/.  Each deployment adds a commit
+      # and never rewrites one, so "git pull" on the server always works.
+      - name: Publish to the deploy branch
+        run: |
+          if git ls-remote --exit-code origin refs/heads/deploy > /dev/null; then
+            git fetch --depth 1 origin deploy
+            git switch --force-create deploy FETCH_HEAD
+          else
+            git switch --orphan deploy
+          fi
+          rm -rf public
+          mv "$RUNNER_TEMP/site" public
+          git add --all --force public
+          if git diff --cached --quiet; then
+            echo "The site has not changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet --message "Build of $GITHUB_SHA"
+          git push origin deploy

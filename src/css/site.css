@@ -60,6 +60,11 @@
 	color: #15101c !important;
 }
 
+.dropdown-menu {
+	--bs-dropdown-link-active-color: #15101c;
+	--bs-dropdown-link-active-bg: #a97ad9;
+}
+
 /* ---- Layout ----------------------------------------------------------- */
 html {
 	scroll-behavior: smooth;

@@ -1,0 +1,6 @@
+{{- /* Text in i18n/ links to a name, never to an address, so a translation can't send visitors somewhere else. */ -}}
+{{- with index (partialCached "links.html" .) .Destination -}}
+	<a href="{{ . }}">{{ $.Text }}</a>
+{{- else -}}
+	{{- errorf "The %s text links to %q, which is not a name in data/links.toml." site.Language.Locale .Destination -}}
+{{- end -}}

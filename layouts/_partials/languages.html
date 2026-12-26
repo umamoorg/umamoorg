@@ -1,0 +1,18 @@
+{{- /*
+	Returns every published language with a link to this page in it, or to its landing page when this page isn't translated.
+	Empty while the site has only one language.
+*/ -}}
+{{- $page := . -}}
+{{- $languages := slice -}}
+{{- if gt (len hugo.Sites) 1 -}}
+	{{- range $site := hugo.Sites -}}
+		{{- $url := $site.Home.RelPermalink -}}
+		{{- if ne $page.Kind "404" -}}
+			{{- range where $page.AllTranslations "Language.Lang" $site.Language.Lang -}}
+				{{- $url = .RelPermalink -}}
+			{{- end -}}
+		{{- end -}}
+		{{- $languages = $languages | append (dict "label" $site.Language.Label "locale" $site.Language.Locale "url" $url "current" (eq $site.Language.Lang $page.Language.Lang)) -}}
+	{{- end -}}
+{{- end -}}
+{{- return $languages -}}

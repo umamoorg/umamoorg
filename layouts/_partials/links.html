@@ -1,0 +1,10 @@
+{{- /* Returns every address by name: the ones in data/links.toml, plus the ones that depend on the release. */ -}}
+{{- $links := hugo.Data.links -}}
+{{- $tag := hugo.Data.release.tag -}}
+{{- $checksums := printf "%s/download/%s/SHA256SUMS.txt" $links.releases $tag -}}
+{{- return merge $links (dict
+	"release_notes" (printf "%s/tag/%s" $links.releases $tag)
+	"checksums" $checksums
+	"checksums_signature" (printf "%s.asc" $checksums)
+	"intel_mac_jar" (partial "download-url.html" (dict "target" "macos-x64" "ext" "jar"))
+) -}}

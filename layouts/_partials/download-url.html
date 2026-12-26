@@ -1,0 +1,3 @@
+{{- /* Returns the address of one release file.  Call it with (dict "target" "windows-x64" "ext" "msi"). */ -}}
+{{- $release := hugo.Data.release -}}
+{{- return printf "%s/download/%s/umamo-%s-%s.%s" hugo.Data.links.releases $release.tag .target $release.version .ext -}}

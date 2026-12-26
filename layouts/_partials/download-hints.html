@@ -1,0 +1,15 @@
+{{- /*
+	The small print under the download buttons, one paragraph for every case.  See download-buttons.html.
+	Call it with (dict "default" <text> "class" <classes> "altClass" <classes>).
+*/ -}}
+<p class="{{ .class }}" data-download="default">{{ .default }}</p>
+<p class="{{ .class }} d-none" data-download="other">{{ T "download_hint_other" }}</p>
+{{- range $target := hugo.Data.release.targets }}
+	{{- with $target.installers }}
+<p class="{{ $.class }} d-none" data-download="{{ $target.id }}">
+	{{- range $i, $ext := . }}{{ if $i }} · {{ end }}<code>{{ path.Base (partial "download-url.html" (dict "target" $target.id "ext" $ext)) }}</code>{{ end }} · {{ if in . "dmg" }}{{ T "download_note_dmg" }}{{ else }}{{ T "download_note" }}{{ end }} · {{ T "download_note_platforms" | markdownify -}}
+</p>
+	{{- end }}
+{{- end }}
+{{- /* Browsers don't say which kind of Mac they run on, so Apple Silicon visitors are also offered the Intel build. */}}
+<p class="{{ .altClass }} d-none" data-download="macos-arm64">{{ T "download_intel_mac" | markdownify }}</p>
